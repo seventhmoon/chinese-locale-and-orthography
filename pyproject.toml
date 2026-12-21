@@ -4,18 +4,41 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chinese-locale-and-orthography"
-version = "1.0.0"
-description = "Agent skill and CLI for 4-axis Chinese & Cantonese locale, orthography, regional lexicon, and UI localization auditing."
+version = "1.1.0"
+description = "Agent skill and CLI for 4-axis Chinese & Cantonese locale, orthography, regional lexicon, romanization, and UI localization auditing."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
   {name = "Fung Lam"}
 ]
+keywords = ["chinese", "cantonese", "i18n", "l10n", "bcp47", "orthography", "jyutping", "pinyin"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Internationalization",
+  "Topic :: Software Development :: Localization",
+]
 dependencies = []
 
 [project.optional-dependencies]
 opencc = ["opencc-python-reimplemented>=0.1.7"]
 
+[project.urls]
+Homepage = "https://github.com/seventhmoon/chinese-locale-and-orthography"
+Repository = "https://github.com/seventhmoon/chinese-locale-and-orthography"
+Issues = "https://github.com/seventhmoon/chinese-locale-and-orthography/issues"
+
+[project.scripts]
+zh-audit = "zh_audit.cli:cli_entrypoint"
+
 [tool.setuptools]
-py-modules = []
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

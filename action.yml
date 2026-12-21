@@ -1,0 +1,95 @@
+name: "Chinese & Cantonese Locale and Orthography Audit"
+description: "Audit Chinese & Cantonese prose, UI string catalogs, romanization, and BCP-47 locale code with optional SARIF 2.1.0 output."
+author: "Fung Lam (seventhmoon)"
+branding:
+  icon: "globe"
+  color: "blue"
+
+inputs:
+  command:
+    description: "Subcommand to run: 'text-audit', 'code-audit', 'bilingual-audit', or 'romanize-audit'."
+    required: false
+    default: "text-audit"
+  paths:
+    description: "Space-separated file paths or globs to audit."
+    required: false
+    default: ""
+  profile:
+    description: "Target BCP-47 profile (e.g., zh-Hant-HK, yue-Hant-HK, zh-Hant-TW, zh-Hans-CN, zh-Hans-SG, zh-Hans-MY, or 'auto')."
+    required: false
+    default: "auto"
+  standard:
+    description: "Normative standard ('auto', 'ui', or 'official')."
+    required: false
+    default: "auto"
+  style-config:
+    description: "Optional path to a JSON house-style overlay (--style-config)."
+    required: false
+    default: ""
+  diff-only:
+    description: "For 'code-audit', scan only added '+' lines in unified diffs ('true' or 'false')."
+    required: false
+    default: "false"
+  sarif-file:
+    description: "Optional output file path for SARIF 2.1.0 report (uploadable to GitHub Code Scanning)."
+    required: false
+    default: ""
+  fail-on-certain:
+    description: "Exit non-zero when CERTAIN defects are found ('true' or 'false')."
+    required: false
+    default: "true"
+  python-version:
+    description: "Python 3 version to use."
+    required: false
+    default: "3.12"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Run zh-audit
+      shell: bash
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_PROFILE: ${{ inputs.profile }}
+        INPUT_STANDARD: ${{ inputs.standard }}
+        INPUT_STYLE_CONFIG: ${{ inputs.style-config }}
+        INPUT_DIFF_ONLY: ${{ inputs.diff-only }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_FAIL: ${{ inputs.fail-on-certain }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        CLI="${ACTION_DIR}/scripts/zh_audit_cli.py"
+        ARGS=("${INPUT_COMMAND}")
+
+        if [[ "${INPUT_COMMAND}" == "text-audit" ]]; then
+          ARGS+=("--profile" "${INPUT_PROFILE}" "--standard" "${INPUT_STANDARD}")
+          if [[ -n "${INPUT_STYLE_CONFIG}" ]]; then
+            ARGS+=("--style-config" "${INPUT_STYLE_CONFIG}")
+          fi
+        elif [[ "${INPUT_COMMAND}" == "code-audit" && "${INPUT_DIFF_ONLY}" == "true" ]]; then
+          ARGS+=("--diff-only")
+        fi
+
+        if [[ "${INPUT_FAIL}" == "true" ]]; then
+          ARGS+=("--check")
+        fi
+
+        read -r -a TARGET_PATHS <<< "${INPUT_PATHS}"
+
+        if [[ -n "${INPUT_SARIF_FILE}" ]]; then
+          set +e
+          python3 "${CLI}" "${ARGS[@]}" --format sarif "${TARGET_PATHS[@]}" > "${INPUT_SARIF_FILE}"
+          RC=$?
+          set -e
+          python3 "${CLI}" "${ARGS[@]}" --format github "${TARGET_PATHS[@]}" || true
+          exit "${RC}"
+        else
+          python3 "${CLI}" "${ARGS[@]}" --format github "${TARGET_PATHS[@]}"
+        fi

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "description": "Written Cantonese (粵文) orthography rules (LSHK Jyutping 正字 vs. commercial UI conventional forms), Standard Written Chinese (書面語) Cantonese leak detectors, B2C HK consumer voice relaxations, and Cantonese syntactic calque patterns.",
+  "schema_version": "1.1.0",
+  "description": "Written Cantonese (粵文) orthography rules (LSHK Jyutping 正字, CUHK/Words.hk attested forms, and commercial UI conventional forms), Standard Written Chinese (書面語) Cantonese leak detectors with cross-morpheme guards, B2C HK consumer voice relaxations, syntactic calque patterns, and LSHK Jyutping phonological inventory.",
   "formal_swc_cantonese_leaks": {
     "strict_tokens": [
       {"token": "佢哋", "suggestion_hant": "他們", "suggestion_hans": "他们", "rationale": "Colloquial Cantonese 3rd-person plural pronoun in formal Standard Written Chinese."},
@@ -13,9 +13,9 @@
       {"token": "唔好", "suggestion_hant": "不要／請勿", "suggestion_hans": "不要／请勿", "rationale": "Colloquial Cantonese prohibitive in formal Standard Written Chinese."},
       {"token": "冇", "suggestion_hant": "沒有／無", "suggestion_hans": "没有／无", "rationale": "Colloquial Cantonese existential negation in formal Standard Written Chinese."},
       {"token": "喺", "suggestion_hant": "在", "suggestion_hans": "在", "rationale": "Colloquial Cantonese locative preposition in formal Standard Written Chinese."},
-      {"token": "點樣", "suggestion_hant": "怎樣／如何", "suggestion_hans": "怎样／如何", "rationale": "Colloquial Cantonese manner interrogative in formal Standard Written Chinese."},
-      {"token": "點解", "suggestion_hant": "為甚麼／為何", "suggestion_hans": "为什么／为何", "rationale": "Colloquial Cantonese causal interrogative in formal Standard Written Chinese."},
-      {"token": "邊個", "suggestion_hant": "誰／哪一個", "suggestion_hans": "谁／哪一个", "rationale": "Colloquial Cantonese interrogative pronoun in formal Standard Written Chinese."},
+      {"token": "點樣", "suggestion_hant": "怎樣／如何", "suggestion_hans": "怎样／如何", "ignore_if_part_of": ["焦點樣", "站點樣", "節點樣", "試點樣", "重點樣", "端點樣", "熱點樣", "觀點樣", "網點樣"], "rationale": "Colloquial Cantonese manner interrogative in formal Standard Written Chinese."},
+      {"token": "點解", "suggestion_hant": "為甚麼／為何", "suggestion_hans": "为什么／为何", "ignore_if_part_of": ["重點解", "焦點解", "節點解", "難點解", "疑點解", "逐點解"], "rationale": "Colloquial Cantonese causal interrogative in formal Standard Written Chinese."},
+      {"token": "邊個", "suggestion_hant": "誰／哪一個", "suggestion_hans": "谁／哪一个", "ignore_if_part_of": ["旁邊個", "周邊個", "雙邊個", "多邊個", "單邊個"], "rationale": "Colloquial Cantonese interrogative pronoun in formal Standard Written Chinese."},
       {"token": "邊度", "suggestion_hant": "哪裏／哪裡", "suggestion_hans": "哪里", "rationale": "Colloquial Cantonese locative interrogative in formal Standard Written Chinese."},
       {"token": "乜嘢", "suggestion_hant": "甚麼／什麼", "suggestion_hans": "什么", "rationale": "Colloquial Cantonese interrogative in formal Standard Written Chinese."},
       {"token": "嗰個", "suggestion_hant": "那個", "suggestion_hans": "那个", "rationale": "Colloquial Cantonese distal demonstrative in formal Standard Written Chinese."},
@@ -26,12 +26,12 @@
       {"token": "咁樣", "suggestion_hant": "這樣", "suggestion_hans": "这样", "rationale": "Colloquial Cantonese manner demonstrative in formal Standard Written Chinese."},
       {"token": "仲未", "suggestion_hant": "尚未／還沒", "suggestion_hans": "尚未／还没", "rationale": "Colloquial Cantonese temporal adverb in formal Standard Written Chinese."},
       {"token": "仲有", "suggestion_hant": "還有", "suggestion_hans": "还有", "rationale": "Colloquial Cantonese additive adverb in formal Standard Written Chinese."},
-      {"token": "頭先", "suggestion_hant": "剛才", "suggestion_hans": "刚才", "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
-      {"token": "而家", "suggestion_hant": "現在／目前", "suggestion_hans": "现在／目前", "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
-      {"token": "聽日", "suggestion_hant": "明天／明日", "suggestion_hans": "明天／明日", "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
-      {"token": "尋日", "suggestion_hant": "昨天／昨日", "suggestion_hans": "昨天／昨日", "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
-      {"token": "琴日", "suggestion_hant": "昨天／昨日", "suggestion_hans": "昨天／昨日", "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
-      {"token": "緊要", "suggestion_hant": "重要／要緊", "suggestion_hans": "重要／要紧", "rationale": "Cantonese regionalism ('緊要') in formal Standard Written Chinese."},
+      {"token": "頭先", "suggestion_hant": "剛才", "suggestion_hans": "刚才", "ignore_if_part_of": ["口頭先", "帶頭先", "領頭先", "牽頭先", "從頭先"], "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
+      {"token": "而家", "suggestion_hant": "現在／目前", "suggestion_hans": "现在／目前", "ignore_if_part_of": ["因而家", "從而家", "進而家", "轉而家"], "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
+      {"token": "聽日", "suggestion_hant": "明天／明日", "suggestion_hans": "明天／明日", "ignore_if_part_of": ["試聽日", "公聽日", "旁聽日", "聆聽日", "收聽日"], "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
+      {"token": "尋日", "suggestion_hant": "昨天／昨日", "suggestion_hans": "昨天／昨日", "ignore_if_part_of": ["搜尋日", "追尋日", "探尋日", "找尋日", "千尋日"], "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
+      {"token": "琴日", "suggestion_hant": "昨天／昨日", "suggestion_hans": "昨天／昨日", "ignore_if_part_of": ["鋼琴日", "練琴日", "風琴日", "提琴日"], "rationale": "Colloquial Cantonese temporal noun in formal Standard Written Chinese."},
+      {"token": "緊要", "suggestion_hant": "重要／要緊", "suggestion_hans": "重要／要紧", "ignore_if_part_of": ["無關緊要", "无关紧要", "緊要關頭", "紧要关头", "不關緊要"], "rationale": "Cantonese regionalism ('緊要') in formal Standard Written Chinese (excluding standard idioms '無關緊要' / '緊要關頭')."},
       {"token": "撳掣", "suggestion_hant": "按鈕／按下按鈕", "suggestion_hans": "按钮／按下按钮", "rationale": "Colloquial Cantonese verb-object compound in formal Standard Written Chinese."},
       {"token": "揀嘢", "suggestion_hant": "挑選物品", "suggestion_hans": "挑选物品", "rationale": "Colloquial Cantonese verb-object compound in formal Standard Written Chinese."},
       {"token": "瞓覺", "suggestion_hant": "睡覺", "suggestion_hans": "睡觉", "rationale": "Colloquial Cantonese verb in formal Standard Written Chinese."},
@@ -40,11 +40,12 @@
       {"token": "呃錢", "suggestion_hant": "騙錢／詐騙金錢", "suggestion_hans": "骗钱／诈骗金钱", "rationale": "Colloquial Cantonese phrase in formal Standard Written Chinese."},
       {"token": "早唞", "suggestion_hant": "晚安", "suggestion_hans": "晚安", "rationale": "Colloquial Cantonese greeting in formal Standard Written Chinese."},
       {"token": "亂噏", "suggestion_hant": "胡說", "suggestion_hans": "胡说", "rationale": "Colloquial Cantonese expression in formal Standard Written Chinese."},
+      {"token": "山旮旯", "suggestion_hant": "偏僻之地", "suggestion_hans": "偏僻之地", "rationale": "Colloquial Cantonese idiom in formal Standard Written Chinese."},
       {"token": "山卡罅", "suggestion_hant": "偏僻之地", "suggestion_hans": "偏僻之地", "rationale": "Colloquial Cantonese idiom in formal Standard Written Chinese."},
       {"token": "㗎", "suggestion_hant": "的", "suggestion_hans": "的", "rationale": "Cantonese sentence-final particle in formal Standard Written Chinese."},
       {"token": "啩", "suggestion_hant": "吧", "suggestion_hans": "吧", "rationale": "Cantonese conjectural particle in formal Standard Written Chinese."},
       {"token": "喎", "suggestion_hant": "呢／啊", "suggestion_hans": "呢／啊", "rationale": "Cantonese mirative/reported particle in formal Standard Written Chinese."},
-      {"token": "啫", "suggestion_hant": "而已／罷了", "suggestion_hans": "而已／罢了", "rationale": "Cantonese restrictive particle in formal Standard Written Chinese."}
+      {"token": "啫", "suggestion_hant": "而已／罷了", "suggestion_hans": "而已／罢了", "ignore_if_part_of": ["啫喱", "啫啫雞", "啫啫煲"], "rationale": "Cantonese restrictive particle in formal Standard Written Chinese."}
     ],
     "b2c_hk_consumer_relaxations": [
       {
@@ -86,8 +87,27 @@
   },
   "colloquial_yue_orthography": {
     "universal_rules": [
-      {"wrong": "山卡啦", "right": "山卡罅", "jyutping": "saan1 kaa1 laa3", "rationale": "LSHK & standard Cantonese orthography uses '罅' (crevice), not phonetic '啦'."},
-      {"wrong": "山咔啦", "right": "山卡罅", "jyutping": "saan1 kaa1 laa3", "rationale": "Use '山卡罅' rather than ad-hoc phonetic characters."},
+      {"wrong": "山卡啦", "right": "山旮旯", "jyutping": "saan1 kaa1 laa1", "rationale": "CUHK / Words.hk attested Cantonese form is '山旮旯' ('山卡罅' is also accepted); avoid phonetic '山卡啦'."},
+      {"wrong": "山咔啦", "right": "山旮旯", "jyutping": "saan1 kaa1 laa1", "rationale": "Use attested '山旮旯' (or '山卡罅') rather than ad-hoc phonetic characters."},
+      {"wrong": "我哋既", "right": "我哋嘅", "jyutping": "ngo5 dei6 ge3", "rationale": "Cantonese possessive/attributive particle ge3 is '嘅', not homophonous '既'."},
+      {"wrong": "你哋既", "right": "你哋嘅", "jyutping": "nei5 dei6 ge3", "rationale": "Cantonese possessive/attributive particle ge3 is '嘅', not '既'."},
+      {"wrong": "佢哋既", "right": "佢哋嘅", "jyutping": "keoi5 dei6 ge3", "rationale": "Cantonese possessive/attributive particle ge3 is '嘅', not '既'."},
+      {"wrong": "佢既", "right": "佢嘅", "jyutping": "keoi5 ge3", "rationale": "Cantonese possessive/attributive particle ge3 is '嘅', not '既'."},
+      {"wrong": "噉既", "right": "噉嘅", "jyutping": "gam2 ge3", "rationale": "Cantonese attributive particle ge3 is '嘅', not '既'."},
+      {"wrong": "咁既", "right": "咁嘅", "jyutping": "gam2 ge3", "rationale": "Cantonese attributive particle ge3 is '嘅', not '既'."},
+      {"wrong": "呢個既", "right": "呢個嘅", "jyutping": "ni1 go3 ge3", "rationale": "Cantonese attributive particle ge3 is '嘅', not '既'."},
+      {"wrong": "吾該", "right": "唔該", "jyutping": "m4 goi1", "rationale": "Cantonese syllabic nasal negation/politeness prefix m4 is '唔', not phonetic '吾'."},
+      {"wrong": "吾好", "right": "唔好", "jyutping": "m4 hou2", "rationale": "Cantonese prohibitive m4 hou2 is '唔好', not '吾好'."},
+      {"wrong": "吾係", "right": "唔係", "jyutping": "m4 hai6", "rationale": "Cantonese negated copula m4 hai6 is '唔係', not '吾係'."},
+      {"wrong": "吾知", "right": "唔知", "jyutping": "m4 zi1", "rationale": "Cantonese 'don't know' is '唔知', not '吾知'."},
+      {"wrong": "一舊水", "right": "一嚿水", "jyutping": "jat1 gau6 seoi2", "rationale": "Cantonese lump/hundred-dollar classifier gau6 is written '嚿' ('一嚿水'), not homophonous '舊'."},
+      {"wrong": "幾舊水", "right": "幾嚿水", "jyutping": "gei2 gau6 seoi2", "rationale": "Cantonese classifier gau6 is written '嚿' ('幾嚿水'), not '舊'."},
+      {"wrong": "大舊", "right": "大嚿", "jyutping": "daai6 gau6", "ignore_if_part_of": ["大舊樓", "大舊屋", "大舊款"], "rationale": "Cantonese 'big lump/piece' gau6 is '大嚿', not '大舊'."},
+      {"wrong": "一舊雲", "right": "一嚿雲", "jyutping": "jat1 gau6 wan4", "rationale": "Cantonese classifier for a cloud/lump is '一嚿雲', not '一舊雲'."},
+      {"wrong": "一舊飯", "right": "一嚿飯", "jyutping": "jat1 gau6 faan6", "rationale": "Cantonese classifier gau6 is '嚿' ('一嚿飯'), not '舊'."},
+      {"wrong": "甘多", "right": "咁多", "jyutping": "gam3 do1", "rationale": "Cantonese degree adverb gam3 ('so many') is '咁多', not phonetic '甘多'."},
+      {"wrong": "甘好", "right": "咁好", "jyutping": "gam3 hou2", "ignore_if_part_of": ["甘好味"], "rationale": "Cantonese degree adverb gam3 ('so good') is '咁好', not '甘好'."},
+      {"wrong": "甘快", "right": "咁快", "jyutping": "gam3 faai3", "rationale": "Cantonese degree adverb gam3 ('so fast') is '咁快', not '甘快'."},
       {"wrong": "訓覺", "right": "瞓覺", "jyutping": "fan3 gaau3", "rationale": "'瞓' (sleep) is distinct from '訓' (instruct/train)."},
       {"wrong": "訓教", "right": "瞓覺", "jyutping": "fan3 gaau3", "rationale": "Homophone typo for '瞓覺' (unless literally meaning moral instruction)."},
       {"wrong": "瞓教", "right": "瞓覺", "jyutping": "fan3 gaau3", "rationale": "Use '覺' (sleep) rather than homophonous '教'."},
@@ -175,5 +195,22 @@
         "rationale": "LSHK distinguishes demonstrative '噉' (gam2, '噉樣' = like this) from degree adverb '咁' (gam3, '咁好' = so good); commercial UI mode allows merged '咁樣'."
       }
     ]
+  },
+  "jyutping_inventory": {
+    "onsets": ["", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "ng", "h", "gw", "kw", "w", "z", "c", "s", "j"],
+    "syllabic_nasals": ["m", "ng"],
+    "finals": [
+      "aa", "aai", "aau", "aam", "aan", "aang", "aap", "aat", "aak",
+      "a", "ai", "au", "am", "an", "ang", "ap", "at", "ak",
+      "e", "ei", "eu", "em", "eng", "ep", "ek",
+      "i", "iu", "im", "in", "ing", "ip", "it", "ik",
+      "o", "oi", "ou", "on", "ong", "ot", "ok",
+      "u", "ui", "un", "ung", "ut", "uk",
+      "oe", "oeng", "oet", "oek",
+      "eot", "eon", "eoi",
+      "yu", "yun", "yut"
+    ],
+    "tones": ["1", "2", "3", "4", "5", "6"],
+    "entering_codas": ["p", "t", "k"]
   }
 }

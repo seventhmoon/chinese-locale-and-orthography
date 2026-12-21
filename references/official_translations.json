@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "description": "Official statutory, legal/IP, international organization, and sovereign/toponym translations across HK, MO, TW, CN, SG, and MY, plus named-entity and homograph carve-outs.",
   "terms": [
     {
@@ -7,6 +7,7 @@
       "english": "Privacy Policy",
       "aliases": ["privacy policy", "privacy notice"],
       "category": "legal_statutory",
+      "authority": "HK_PCPD",
       "translations": {
         "zh-Hant-HK": "私隱政策",
         "zh-Hant-MO": "私隱政策",
@@ -21,13 +22,14 @@
         "zh-Hant-TW": ["私隱政策", "隱私政策"],
         "zh-Hans-CN": ["私隐政策"]
       },
-      "notes": "Aligned with HK PCPD ('個人資料（私隱）條例'), Taiwan '個人資料保護法' / commercial '隱私權政策', and PRC PIPL '隐私政策'."
+      "notes": "Aligned with HK PCPD ('個人資料（私隱）條例'), Macau PDPA, Taiwan '個人資料保護法' / commercial '隱私權政策', and PRC PIPL '隐私政策'."
     },
     {
       "id": "personal_data",
       "english": "Personal Data",
       "aliases": ["personal information", "personal data", "PII"],
       "category": "legal_statutory",
+      "authority": "HK_PCPD",
       "translations": {
         "zh-Hant-HK": "個人資料",
         "zh-Hant-MO": "個人資料",
@@ -42,7 +44,7 @@
         "zh-Hant-TW": ["個人信息"],
         "zh-Hans-SG": ["个人信息"]
       },
-      "notes": "PRC PIPL ('个人信息保护法') uses '个人信息', whereas HK PDPO, TW PDPA, SG PDPA ('个人资料保护法令'), and MY PDPA use '個人資料' / '个人资料'."
+      "notes": "PRC PIPL ('个人信息保护法') uses '个人信息', whereas HK PDPO, Macau PDPA ('第8/2005號法律《個人資料保護法》'), TW PDPA, SG PDPA, and MY PDPA use '個人資料' / '个人资料'."
     },
     {
       "id": "terms_of_service",
@@ -63,6 +65,7 @@
       "english": "Intellectual Property",
       "aliases": ["intellectual property", "IP rights", "IPR"],
       "category": "legal_statutory",
+      "authority": "HK_DOJ",
       "translations": {
         "zh-Hant-HK": "知識產權",
         "zh-Hant-MO": "知識產權",
@@ -73,6 +76,7 @@
       },
       "forbidden_by_profile": {
         "zh-Hant-HK": ["智慧財產權"],
+        "zh-Hant-MO": ["智慧財產權"],
         "zh-Hant-TW": ["知識產權"]
       },
       "notes": "Preserve domestic agency names such as '香港知識產權署' and '經濟部智慧財產局' verbatim without rewriting root nouns."
@@ -90,13 +94,14 @@
         "zh-Hans-SG": "版权",
         "zh-Hans-MY": "版权"
       },
-      "notes": "HK Copyright Ordinance ('版權條例') and SG Copyright Act use '版權'/'版权'; TW ('著作權法') and PRC ('著作权法') statutory titles use '著作權'/'著作权' (with '版權所有'/'版权所有' idiomatic in UI footers)."
+      "notes": "HK Copyright Ordinance ('版權條例') and SG Copyright Act use '版權'/'版权'; Macau, TW ('著作權法'), and PRC ('著作权法') statutory titles use '著作權'/'著作权'."
     },
     {
       "id": "asean",
       "english": "ASEAN",
       "aliases": ["Association of Southeast Asian Nations", "asean"],
       "category": "international_org",
+      "authority": "SG_NTC",
       "translations": {
         "zh-Hant-HK": "東盟",
         "zh-Hant-MO": "東盟",
@@ -110,11 +115,12 @@
       },
       "forbidden_by_profile": {
         "zh-Hant-HK": ["東協", "亞細安"],
+        "zh-Hant-MO": ["東協", "亞細安"],
         "zh-Hant-TW": ["東盟", "亞細安"],
         "zh-Hans-CN": ["东协", "亚细安"],
         "zh-Hans-SG": ["东协"]
       },
-      "notes": "Singapore Chinese Media / Normative Council standardizes on '亚细安'; Taiwan uses '東協' ('東南亞國家協會'); HK and Mainland China use '東盟'/'东盟'."
+      "notes": "Singapore NTC standardizes on '亚细安'; Taiwan uses '東協' ('東南亞國家協會'); HK, Macau, and Mainland China use '東盟'/'东盟'."
     },
     {
       "id": "apec",
@@ -137,7 +143,7 @@
       "category": "international_org",
       "translations": {
         "zh-Hant-HK": "世界衞生組織",
-        "zh-Hant-MO": "世界衞生組織",
+        "zh-Hant-MO": "世界衛生組織",
         "zh-Hant-TW": "世界衛生組織",
         "zh-Hans-CN": "世界卫生组织",
         "zh-Hans-SG": "世界卫生组织",
@@ -152,6 +158,7 @@
       "english": "Saudi Arabia",
       "aliases": ["Kingdom of Saudi Arabia", "saudi arabia", "KSA"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "沙特阿拉伯",
         "zh-Hant-MO": "沙特阿拉伯",
@@ -171,6 +178,7 @@
       "english": "New Zealand",
       "aliases": ["new zealand", "NZ"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "新西蘭",
         "zh-Hant-MO": "新西蘭",
@@ -190,6 +198,7 @@
       "english": "Sydney",
       "aliases": ["sydney"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "悉尼",
         "zh-Hant-MO": "悉尼",
@@ -198,13 +207,16 @@
         "zh-Hans-SG": "悉尼",
         "zh-Hans-MY": "悉尼"
       },
-      "notes": "Always protect culinary pear homographs ('冰糖燉雪梨', '川貝燉雪梨', '雪梨茶', '雪梨膏') from conversion to '悉尼'."
+      "context_sensitive_sources": ["雪梨"],
+      "homograph_guard_regex": "(?:新鮮|新鲜|冰糖|川貝|川贝|銀耳|银耳|南北杏|燉|炖|煲|清潤|清润|香甜|生果|水果|削|切|吃|食|買|买|品嚐|品尝)[\\u4e00-\\u9fff]{0,2}雪梨|雪梨(?:派|汁|茶|膏|乾|干|片|湯|汤|糖|水|果|味|酥|糕|露|木)",
+      "notes": "Protect culinary pear homographs ('新鮮雪梨派', '冰糖燉雪梨', '雪梨茶') from automatic conversion to '悉尼'."
     },
     {
       "id": "italy",
       "english": "Italy",
       "aliases": ["italy", "Italian Republic"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "意大利",
         "zh-Hant-MO": "意大利",
@@ -224,6 +236,7 @@
       "english": "Qatar",
       "aliases": ["qatar", "State of Qatar"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "卡塔爾",
         "zh-Hant-MO": "卡塔爾",
@@ -242,6 +255,7 @@
       "english": "United Arab Emirates",
       "aliases": ["UAE", "united arab emirates"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "阿拉伯聯合酋長國",
         "zh-Hant-MO": "阿拉伯聯合酋長國",
@@ -260,6 +274,7 @@
       "english": "Georgia (country)",
       "aliases": ["Georgia", "Republic of Georgia"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "格魯吉亞",
         "zh-Hant-MO": "格魯吉亞",
@@ -268,6 +283,8 @@
         "zh-Hans-SG": "格鲁吉亚",
         "zh-Hans-MY": "格鲁吉亚"
       },
+      "context_sensitive_sources": ["喬治亞"],
+      "homograph_guard_regex": "喬治亞州",
       "notes": "Never rewrite US state '喬治亞州' (HK/TW) / '佐治亚州' (CN/SG) to '格魯吉亞州'."
     },
     {
@@ -275,6 +292,7 @@
       "english": "Maldives",
       "aliases": ["maldives", "Republic of Maldives"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "馬爾代夫",
         "zh-Hant-MO": "馬爾代夫",
@@ -293,6 +311,7 @@
       "english": "Costa Rica",
       "aliases": ["costa rica"],
       "category": "toponym",
+      "authority": "UNICODE_CLDR",
       "translations": {
         "zh-Hant-HK": "哥斯達黎加",
         "zh-Hant-MO": "哥斯達黎加",
@@ -300,6 +319,200 @@
         "zh-Hans-CN": "哥斯达黎加",
         "zh-Hans-SG": "哥斯达黎加",
         "zh-Hans-MY": "哥斯达黎加"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["哥斯大黎加"],
+        "zh-Hant-TW": ["哥斯達黎加"]
+      }
+    },
+    {
+      "id": "laos",
+      "english": "Laos",
+      "aliases": ["laos", "Lao PDR"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "老撾",
+        "zh-Hant-MO": "老撾",
+        "zh-Hant-TW": "寮國",
+        "zh-Hans-CN": "老挝",
+        "zh-Hans-SG": "老挝",
+        "zh-Hans-MY": "老挝"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["寮國"],
+        "zh-Hant-TW": ["老撾"]
+      }
+    },
+    {
+      "id": "ethiopia",
+      "english": "Ethiopia",
+      "aliases": ["ethiopia"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "埃塞俄比亞",
+        "zh-Hant-MO": "埃塞俄比亞",
+        "zh-Hant-TW": "衣索比亞",
+        "zh-Hans-CN": "埃塞俄比亚",
+        "zh-Hans-SG": "埃塞俄比亚",
+        "zh-Hans-MY": "埃塞俄比亚"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["衣索比亞"],
+        "zh-Hant-TW": ["埃塞俄比亞"]
+      }
+    },
+    {
+      "id": "mauritius",
+      "english": "Mauritius",
+      "aliases": ["mauritius"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "毛里求斯",
+        "zh-Hant-MO": "毛里求斯",
+        "zh-Hant-TW": "模里西斯",
+        "zh-Hans-CN": "毛里求斯",
+        "zh-Hans-SG": "毛里求斯",
+        "zh-Hans-MY": "毛里求斯"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["模里西斯"],
+        "zh-Hant-TW": ["毛里求斯"]
+      }
+    },
+    {
+      "id": "guatemala",
+      "english": "Guatemala",
+      "aliases": ["guatemala"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "危地馬拉",
+        "zh-Hant-MO": "危地馬拉",
+        "zh-Hant-TW": "瓜地馬拉",
+        "zh-Hans-CN": "危地马拉",
+        "zh-Hans-SG": "危地马拉",
+        "zh-Hans-MY": "危地马拉"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["瓜地馬拉"],
+        "zh-Hant-TW": ["危地馬拉"]
+      }
+    },
+    {
+      "id": "honduras",
+      "english": "Honduras",
+      "aliases": ["honduras"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "洪都拉斯",
+        "zh-Hant-MO": "洪都拉斯",
+        "zh-Hant-TW": "宏都拉斯",
+        "zh-Hans-CN": "洪都拉斯",
+        "zh-Hans-SG": "洪都拉斯",
+        "zh-Hans-MY": "洪都拉斯"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["宏都拉斯"],
+        "zh-Hant-TW": ["洪都拉斯"]
+      }
+    },
+    {
+      "id": "botswana",
+      "english": "Botswana",
+      "aliases": ["botswana"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "博茨瓦納",
+        "zh-Hant-MO": "博茨瓦納",
+        "zh-Hant-TW": "波札那",
+        "zh-Hans-CN": "博茨瓦纳",
+        "zh-Hans-SG": "博茨瓦纳",
+        "zh-Hans-MY": "博茨瓦纳"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["波札那"],
+        "zh-Hant-TW": ["博茨瓦納"]
+      }
+    },
+    {
+      "id": "zimbabwe",
+      "english": "Zimbabwe",
+      "aliases": ["zimbabwe"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "津巴布韋",
+        "zh-Hant-MO": "津巴布韋",
+        "zh-Hant-TW": "辛巴威",
+        "zh-Hans-CN": "津巴布韦",
+        "zh-Hans-SG": "津巴布韦",
+        "zh-Hans-MY": "津巴布韦"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["辛巴威"],
+        "zh-Hant-TW": ["津巴布韋"]
+      }
+    },
+    {
+      "id": "tanzania",
+      "english": "Tanzania",
+      "aliases": ["tanzania"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "坦桑尼亞",
+        "zh-Hant-MO": "坦桑尼亞",
+        "zh-Hant-TW": "坦尚尼亞",
+        "zh-Hans-CN": "坦桑尼亚",
+        "zh-Hans-SG": "坦桑尼亚",
+        "zh-Hans-MY": "坦桑尼亚"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["坦尚尼亞"],
+        "zh-Hant-TW": ["坦桑尼亞"]
+      }
+    },
+    {
+      "id": "mozambique",
+      "english": "Mozambique",
+      "aliases": ["mozambique"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "莫桑比克",
+        "zh-Hant-MO": "莫桑比克",
+        "zh-Hant-TW": "莫三比克",
+        "zh-Hans-CN": "莫桑比克",
+        "zh-Hans-SG": "莫桑比克",
+        "zh-Hans-MY": "莫桑比克"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["莫三比克"],
+        "zh-Hant-TW": ["莫桑比克"]
+      }
+    },
+    {
+      "id": "rwanda",
+      "english": "Rwanda",
+      "aliases": ["rwanda"],
+      "category": "toponym",
+      "authority": "UNICODE_CLDR",
+      "translations": {
+        "zh-Hant-HK": "盧旺達",
+        "zh-Hant-MO": "盧旺達",
+        "zh-Hant-TW": "盧安達",
+        "zh-Hans-CN": "卢旺达",
+        "zh-Hans-SG": "卢旺达",
+        "zh-Hans-MY": "卢旺达"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": ["盧安達"],
+        "zh-Hant-TW": ["盧旺達"]
       }
     },
     {
@@ -324,6 +537,10 @@
     {"span_hant": "香港身份證", "span_hans": "香港身份证", "type": "domestic_statute"},
     {"span_hant": "香港永久性居民身份證", "span_hans": "香港永久性居民身份证", "type": "domestic_statute"},
     {"span_hant": "香港知識產權署", "span_hans": "香港知识产权署", "type": "domestic_agency"},
+    {"span_hant": "澳門衛生局", "span_hans": "澳门卫生局", "type": "domestic_agency"},
+    {"span_hant": "澳門居民身份證", "span_hans": "澳门居民身份证", "type": "domestic_statute"},
+    {"span_hant": "身份證明局", "span_hans": "身份证明局", "type": "domestic_agency"},
+    {"span_hant": "個人資料保護辦公室", "span_hans": "个人资料保护办公室", "type": "domestic_agency"},
     {"span_hant": "經濟部智慧財產局", "span_hans": "经济部智慧财产局", "type": "domestic_agency"},
     {"span_hant": "國民身分證", "span_hans": "国民身分证", "type": "domestic_statute"},
     {"span_hant": "個人資料保護法", "span_hans": "个人资料保护法", "type": "domestic_statute"},
@@ -338,10 +555,16 @@
     {"span_hant": "喬治亞州", "span_hans": "佐治亚州", "type": "us_state_homograph"},
     {"span_hant": "冰糖燉雪梨", "span_hans": "冰糖炖雪梨", "type": "culinary_homograph"},
     {"span_hant": "川貝燉雪梨", "span_hans": "川贝炖雪梨", "type": "culinary_homograph"},
+    {"span_hant": "雪梨派", "span_hans": "雪梨派", "type": "culinary_homograph"},
+    {"span_hant": "雪梨汁", "span_hans": "雪梨汁", "type": "culinary_homograph"},
     {"span_hant": "雪梨膏", "span_hans": "雪梨膏", "type": "culinary_homograph"},
     {"span_hant": "雪梨茶", "span_hans": "雪梨茶", "type": "culinary_homograph"},
+    {"span_hant": "新鮮雪梨", "span_hans": "新鲜雪梨", "type": "culinary_homograph"},
     {"span_hant": "宜家家居", "span_hans": "宜家家居", "type": "brand_homograph"},
     {"span_hant": "公証行", "span_hans": "公证行", "type": "hk_trade_term"},
-    {"span_hant": "芸芸眾生", "span_hans": "芸芸众生", "type": "classical_idiom"}
+    {"span_hant": "芸芸眾生", "span_hans": "芸芸众生", "type": "classical_idiom"},
+    {"span_hant": "代々木公園", "span_hans": "代代木公园", "type": "jp_proper_noun"},
+    {"span_hant": "代々木", "span_hans": "代代木", "type": "jp_proper_noun"},
+    {"span_hant": "佐々木", "span_hans": "佐佐木", "type": "jp_proper_noun"}
   ]
 }
