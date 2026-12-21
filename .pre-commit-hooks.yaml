@@ -1,0 +1,13 @@
+- id: zh-text-audit
+  name: Chinese & Cantonese Text and Catalog Audit
+  description: Audit Chinese/Cantonese prose and UI string catalogs (.xml, .arb, .xcstrings, .xliff, .po, .strings, .yaml, .md).
+  entry: zh-audit text-audit --check
+  language: python
+  types_or: [markdown, xml, json, yaml, pofile, text]
+
+- id: zh-code-audit
+  name: Chinese BCP-47 Locale & CJK Font Code Audit
+  description: Audit source code, CSS, and markup for Chinese BCP-47, TTS/ASR, and CJK font-stack anti-patterns.
+  entry: zh-audit code-audit --check
+  language: python
+  types: [text]

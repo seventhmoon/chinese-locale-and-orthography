@@ -16,10 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run unit and integration test suite
+      - name: Run unit, golden corpus, and shard invariant test suite
         run: python3 -m unittest discover -s tests -v
-      - name: Verify JSON shards and CLI help
+      - name: Install wheel and verify standalone zh-audit entrypoint outside repo
         run: |
-          python3 scripts/zh_audit_cli.py --help
-          python3 scripts/zh_audit_cli.py profiles --json > /dev/null
-          python3 scripts/zh_audit_cli.py translate-term "Privacy Policy" "ASEAN" --json > /dev/null
+          python3 -m pip install --no-deps .
+          cd /tmp
+          zh-audit --version
+          zh-audit profiles --json > /dev/null
+          echo "歡迎使用軟件" | zh-audit text-audit - --profile zh-Hant-TW --json > /dev/null
+          zh-audit romanize-audit --system jyutping --text "ngo5 dei6 jyut6 jyu5" --check

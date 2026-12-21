@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.1.0",
+  "description": "Machine-readable registry of public linguistic, statutory, and software localization standards cited across rule shards, plus category metadata for --style-config severity overlays.",
+  "authorities": {
+    "HK_EDB": {
+      "name": "Hong Kong Education Bureau — List of Graphemes of Commonly-Used Chinese Characters (香港教育局《常用字字形表》)",
+      "jurisdiction": "HK",
+      "domain": "glyph_standard",
+      "url": "https://www.edbchinese.hk/lexlist_ch/"
+    },
+    "HK_CSB": {
+      "name": "Hong Kong Civil Service Bureau — Official Languages Division Glossaries & Guidelines (公務員事務局法定語文事務部)",
+      "jurisdiction": "HK",
+      "domain": "official_terminology",
+      "url": "https://www.csb.gov.hk/tc_chi/aboutus/org/old/159.html"
+    },
+    "HK_DOJ": {
+      "name": "Hong Kong Department of Justice — Hong Kong e-Legislation Bilingual Glossary (律政司《電子版香港法例》雙語詞彙)",
+      "jurisdiction": "HK",
+      "domain": "legal_statutory",
+      "url": "https://www.elegislation.gov.hk/"
+    },
+    "HK_PCPD": {
+      "name": "Office of the Privacy Commissioner for Personal Data, Hong Kong — PDPO Cap. 486 (香港個人資料（私隱）專員公署)",
+      "jurisdiction": "HK",
+      "domain": "legal_statutory",
+      "url": "https://www.pcpd.org.hk/"
+    },
+    "MO_PDPA": {
+      "name": "Macau SAR Personal Data Protection Act (澳門特別行政區第8/2005號法律《個人資料保護法》及印務局)",
+      "jurisdiction": "MO",
+      "domain": "legal_statutory",
+      "url": "https://www.io.gov.mo/"
+    },
+    "TW_MOE": {
+      "name": "Taiwan Ministry of Education — Standard Form of National Characters & Revised Mandarin Dictionary (教育部《國字標準字體》及《重編國語辭典修訂本》)",
+      "jurisdiction": "TW",
+      "domain": "glyph_standard",
+      "url": "https://dict.revised.moe.edu.tw/"
+    },
+    "TW_MOJ": {
+      "name": "Taiwan Ministry of Justice — Laws & Regulations Database of The Republic of China (全國法規資料庫)",
+      "jurisdiction": "TW",
+      "domain": "legal_statutory",
+      "url": "https://law.moj.gov.tw/"
+    },
+    "TW_NDC": {
+      "name": "Taiwan National Development Council & NAER — Bilingual Glossary & Academic Terms (國家教育研究院樂詞網)",
+      "jurisdiction": "TW",
+      "domain": "official_terminology",
+      "url": "https://terms.naer.edu.tw/"
+    },
+    "CN_TGH": {
+      "name": "PRC State Council / Ministry of Education — Table of General Standard Chinese Characters (《通用规范汉字表》 GF 0014-2013 & GF 1001-2001)",
+      "jurisdiction": "CN",
+      "domain": "glyph_standard",
+      "url": "http://www.moe.gov.cn/"
+    },
+    "CN_GBT_15835": {
+      "name": "PRC National Standard GB/T 15835-2011 — General Rules for Writing Numerals in Public Texts (《出版物上数字用法》)",
+      "jurisdiction": "CN",
+      "domain": "grammar_numerals",
+      "url": "https://openstd.samr.gov.cn/"
+    },
+    "CN_GBT_16159": {
+      "name": "PRC National Standard GB/T 16159-2012 — Basic Rules of the Chinese Phonetic Alphabet Orthography (《汉语拼音正词法基本规则》)",
+      "jurisdiction": "CN",
+      "domain": "romanization",
+      "url": "https://openstd.samr.gov.cn/"
+    },
+    "LSHK_JYUTPING": {
+      "name": "Linguistic Society of Hong Kong — Cantonese Romanization Scheme (香港語言學學會粵語拼音方案 Jyutping)",
+      "jurisdiction": "HK",
+      "domain": "cantonese_romanization",
+      "url": "https://lshk.org/jyutping-scheme/"
+    },
+    "CUHK_LEXI": {
+      "name": "Chinese University of Hong Kong — Research Centre for Humanities Computing Cantonese Lexical Database (香港中文大學粵語審音配詞字庫)",
+      "jurisdiction": "HK",
+      "domain": "cantonese_orthography",
+      "url": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-can/"
+    },
+    "WORDS_HK": {
+      "name": "Words.hk Cantonese Dictionary (粵典)",
+      "jurisdiction": "HK",
+      "domain": "cantonese_orthography",
+      "url": "https://words.hk/"
+    },
+    "POLYU_CLC": {
+      "name": "Hong Kong Polytechnic University Chinese Language Centre — Common Orthographic & Lexical Errors Reference",
+      "jurisdiction": "HK",
+      "domain": "collocation",
+      "url": "https://www.polyu.edu.hk/clc/"
+    },
+    "SG_NTC": {
+      "name": "Singapore Chinese Media / Translation Standardisation Committee (新加坡华文媒介统一译名委员会)",
+      "jurisdiction": "SG",
+      "domain": "official_terminology",
+      "url": "https://www.languagecouncils.sg/mandarin/ch"
+    },
+    "MY_YUFAN": {
+      "name": "Chinese Language Standardisation Council of Malaysia (马来西亚华语规范理事会 语范)",
+      "jurisdiction": "MY",
+      "domain": "official_terminology",
+      "url": "https://www.moe.gov.my/"
+    },
+    "W3C_CLREQ": {
+      "name": "W3C Requirements for Chinese Text Layout (中文排版需求 clreq)",
+      "jurisdiction": "INTL",
+      "domain": "punctuation",
+      "url": "https://www.w3.org/TR/clreq/"
+    },
+    "UNICODE_UAX15": {
+      "name": "Unicode Standard Annex #15 (Normalization Forms) & Unihan Database (UAX #38)",
+      "jurisdiction": "INTL",
+      "domain": "unicode_normalization",
+      "url": "https://www.unicode.org/reports/tr15/"
+    },
+    "UNICODE_CLDR": {
+      "name": "Unicode Common Locale Data Repository (CLDR) & IETF BCP 47 (RFC 5646)",
+      "jurisdiction": "INTL",
+      "domain": "bcp47_locale",
+      "url": "https://cldr.unicode.org/"
+    }
+  },
+  "style_categories": {
+    "glossary": {
+      "maps_from": ["official_terminology", "regional_lexicon"],
+      "default_confidence": "CERTAIN",
+      "default_authorities": ["HK_CSB", "HK_DOJ", "TW_NDC", "SG_NTC", "MY_YUFAN", "UNICODE_CLDR"],
+      "description": "Regional lexical divergence, statutory terminology, and sovereign/toponym exonyms."
+    },
+    "ui_punctuation": {
+      "maps_from": ["punctuation", "loanword_style"],
+      "default_confidence": "CERTAIN",
+      "default_authorities": ["W3C_CLREQ"],
+      "description": "Ellipsis style (… vs ……), quotation marks (「…」 vs “…”), fullwidth CJK punctuation, and loanword plural stripping."
+    },
+    "pronoun_register": {
+      "maps_from": ["formality", "register", "register_calque"],
+      "default_confidence": "CERTAIN",
+      "default_authorities": ["HK_CSB", "TW_MOE"],
+      "description": "Second-person pronoun consistency (你 vs 您, ban on 您們), SWC vs. Written Cantonese register boundaries, and syntactic calques."
+    },
+    "glyph_pick": {
+      "maps_from": ["glyph_standard", "regional_orthography"],
+      "default_confidence": "CERTAIN",
+      "default_authorities": ["HK_EDB", "TW_MOE", "CN_TGH"],
+      "description": "Regional character glyph standards (HK_EDB 裏/温/衞/枱/麪/羣 vs. TW_MOE 裡/溫/衛/檯/麵/群) and regional word forms (賬戶/帳戶, 身分/身份, 着/著)."
+    },
+    "variant_pick": {
+      "maps_from": ["nonstandard_variant", "cantonese_orthography", "collocation", "grammar_numerals", "one_to_many_merger", "kanji_bleed", "script_mismatch", "unicode_normalization", "catalog_integrity"],
+      "default_confidence": "CERTAIN",
+      "default_authorities": ["UNICODE_UAX15", "LSHK_JYUTPING", "CUHK_LEXI", "WORDS_HK", "POLYU_CLC", "CN_GBT_15835"],
+      "description": "Orthographic correctness, Unicode NFKC compatibility normalization, Shinjitai/Kokuji bleed, 1-to-many conversion splits, and Cantonese 正字."
+    }
+  }
+}

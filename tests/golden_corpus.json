@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.1.0",
+  "description": "Declarative true-positive and false-positive golden regression corpus for Chinese & Cantonese locale and orthography auditing.",
+  "text_audit_cases": [
+    {
+      "id": "B1_japanese_no_and_tw_lexicon",
+      "text": "我的朋友の手機在軟件裏有問題",
+      "profile": "zh-Hant-TW",
+      "standard": "ui",
+      "expect_certain_founds": {"の": "的", "軟件": "軟體", "裏": "裡"}
+    },
+    {
+      "id": "B1_katakana_middle_dot_transparent",
+      "text": "約翰・史密斯使用軟件清理緩存",
+      "profile": "zh-Hant-TW",
+      "standard": "ui",
+      "expect_certain_founds": {"軟件": "軟體", "緩存": "快取"}
+    },
+    {
+      "id": "B2_no_false_positive_shenme_zhou",
+      "text": "周杰倫在周圍說什麼都沒問題，慶祝十周年。",
+      "profile": "zh-Hant-TW",
+      "standard": "ui",
+      "expect_zero_certain": true
+    },
+    {
+      "id": "B2_expanded_simplified_in_hant",
+      "text": "学习说话听问题样处门爱",
+      "profile": "zh-Hant-TW",
+      "standard": "ui",
+      "expect_certain_count": 11
+    },
+    {
+      "id": "B2_tw_moe_tuo_shui_yue",
+      "text": "脫離與脱離，繳稅與繳税，喜悅與喜悦",
+      "profile": "zh-Hant-TW",
+      "standard": "official",
+      "expect_certain_founds": {"脱": "脫", "税": "稅", "悦": "悅"}
+    },
+    {
+      "id": "B2_cn_gan_and_qiankun_carveout",
+      "text": "幹活與餅乾，扭转乾坤",
+      "profile": "zh-Hans-CN",
+      "standard": "ui",
+      "expect_certain_founds": {"幹": "干", "與": "与", "餅": "饼", "乾": "干"}
+    },
+    {
+      "id": "B3_cross_morpheme_guards_all_clean",
+      "text": "鏡頭發生異常，處理發票與電影後續；電視頻道搜尋日期無關緊要，語音頻率與有關系統正常。",
+      "profile": "zh-Hant-HK",
+      "standard": "ui",
+      "expect_zero_certain": true
+    },
+    {
+      "id": "F1_unicode_compat_kangxi_iteration_fullwidth_printf",
+      "text": "請輸入車輛與女性資料，時々檢查％1$s，前往代々木公園。",
+      "profile": "zh-Hant-HK",
+      "standard": "ui",
+      "expect_certain_founds": {"車": "車", "女": "女", "々": "時", "％1$s": "%1$s"}
+    },
+    {
+      "id": "F4_grammar_multiples_and_dunhao_and_typos",
+      "text": "系統佈署後延遲減少了三倍，預計三、五天內解決防礙問題。",
+      "profile": "zh-Hant-TW",
+      "standard": "ui",
+      "expect_certain_rules": ["COLLOCATION_OR_TYPO", "DECREASE_BY_MULTIPLES_FALLACY", "APPROXIMATE_NUMERAL_DUNHAO"]
+    },
+    {
+      "id": "F4_nonstandard_variants_and_wagashi_carveout",
+      "text": "購買鷄肉、化粧水與水菓，並品嚐日本和菓子。",
+      "profile": "zh-Hant-HK",
+      "standard": "ui",
+      "expect_certain_founds": {"鷄": "雞", "粧": "妝", "菓": "果"}
+    },
+    {
+      "id": "F4_macau_statutory_carveouts",
+      "text": "請攜帶澳門居民身份證前往澳門衛生局或身份證明局辦理手續。",
+      "profile": "zh-Hant-MO",
+      "standard": "official",
+      "expect_zero_certain": true
+    },
+    {
+      "id": "F4_cantonese_cuhk_wordshk_compounds",
+      "text": "山卡啦地方，吾該俾一舊水買我哋既嘢，甘多選擇！",
+      "profile": "yue-Hant-HK",
+      "standard": "ui",
+      "expect_certain_founds": {
+        "山卡啦": "山旮旯",
+        "吾該": "唔該",
+        "一舊水": "一嚿水",
+        "我哋既": "我哋嘅",
+        "甘多": "咁多"
+      }
+    },
+    {
+      "id": "F4_cantonese_accepted_saan_kaa_laa",
+      "text": "呢度真係山卡罅同埋山旮旯咁遠。",
+      "profile": "yue-Hant-HK",
+      "standard": "official",
+      "expect_zero_certain": true
+    }
+  ]
+}
