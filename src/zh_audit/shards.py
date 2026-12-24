@@ -59,14 +59,17 @@ class Shards:
             for rule in self.profiles_and_code["code_antipatterns"]
         ]
 
-        # Pre-compiled loanword plural patterns
+        # Pre-compiled loanword plural patterns (treat ./- as identifier glue
+        # only when adjacent to ASCII identifier chars so SIG-Apps / Apps/v1 /
+        # config.IDs are exempt while '管理多个 Apps.' and 'Apps/页面' still fire).
+        wb_before = r"(?<![A-Za-z0-9_])(?<![A-Za-z0-9_][./-])"
+        wb_after = r"(?![A-Za-z0-9_]|[./-][A-Za-z0-9_])"
         self.compiled_loanwords: list[tuple[str, re.Pattern[str]]] = [
             (
                 lw,
                 re.compile(
-                    rf"(?:(?<=[\u4e00-\u9fff\s]){re.escape(lw)}s(?=[\u4e00-\u9fff\s，。！？、；：])"
-                    rf"|(?<=[\u4e00-\u9fff]){re.escape(lw)}s\b"
-                    rf"|\b{re.escape(lw)}s(?=[\u4e00-\u9fff]))"
+                    rf"(?:(?<=[\u4e00-\u9fff])[ \t]*{wb_before}(?P<w1>{re.escape(lw)}s){wb_after}"
+                    rf"|{wb_before}(?P<w2>{re.escape(lw)}s){wb_after}[ \t]*(?=[\u4e00-\u9fff]))"
                 ),
             )
             for lw in self.orthography["loanword_plural_strip"]

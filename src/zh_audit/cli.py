@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 from . import __version__
-from .bilingual import run_bilingual_audit
+from .bilingual import detect_mechanical_s2t, run_bilingual_audit
 from .catalog import extract_segments_from_file, extract_segments_from_text
 from .code_audit import audit_code_text
 from .formatters import format_findings
@@ -125,6 +125,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Normative standard ('ui'/'commercial' vs. 'official'/'educational').",
     )
     p_loc.add_argument("--use-opencc", action="store_true", help="Use OpenCC character pass when installed.")
+    p_loc.add_argument(
+        "--opencc-phrases",
+        action="store_true",
+        help="Prefer OpenCC regional phrase configs (s2hkp/s2twp/hk2sp) with automatic fallback to character configs.",
+    )
     p_loc.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     # 5. translate-term
@@ -180,6 +185,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_rom.add_argument("--format", default="text", choices=["text", "json", "github", "sarif"])
     p_rom.add_argument("--json", action="store_true", help="Shorthand for --format json.")
     p_rom.add_argument("--check", action="store_true", help="Exit 1 when CERTAIN defects are found.")
+
+    # 8. s2t-check
+    p_s2t = sub.add_parser(
+        "s2t-check",
+        help="Detect whether a Traditional Chinese document is a mechanical S2T conversion of a Simplified document.",
+    )
+    p_s2t.add_argument("hans_file", help="Reference Simplified Chinese file.")
+    p_s2t.add_argument("hant_file", help="Candidate Traditional Chinese file.")
+    p_s2t.add_argument(
+        "--threshold",
+        type=float,
+        default=0.50,
+        help="Exact T2S line-overlap threshold in (0.0, 1.0] (default: 0.50).",
+    )
+    p_s2t.add_argument("--json", action="store_true", help="Emit JSON output.")
+    p_s2t.add_argument("--check", action="store_true", help="Exit 1 when mechanical S2T mirror is detected.")
 
     return parser
 
@@ -317,7 +338,14 @@ def main(argv: list[str] | None = None) -> int:
                 src_text = sys.stdin.read()
             else:
                 parser.error("Provide --text, a file path, or piped stdin to localize.")
-        result = localize_text(src_text, targets, args.standard, shards, use_opencc=args.use_opencc)
+        result = localize_text(
+            src_text,
+            targets,
+            args.standard,
+            shards,
+            use_opencc=args.use_opencc,
+            opencc_phrases=args.opencc_phrases,
+        )
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
@@ -397,6 +425,25 @@ def main(argv: list[str] | None = None) -> int:
         sorted_f = sort_findings(all_findings)
         print(format_findings(sorted_f, fmt, shards))
         if args.check and any(f.confidence == "CERTAIN" for f in sorted_f):
+            return 1
+        return 0
+
+    if args.command == "s2t-check":
+        hans_text = Path(args.hans_file).read_text(encoding="utf-8")
+        hant_text = Path(args.hant_file).read_text(encoding="utf-8")
+        res = detect_mechanical_s2t(
+            hans_text, hant_text, shards=shards, line_exact_threshold=args.threshold
+        )
+        if args.json:
+            print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
+        else:
+            verdict = "MECHANICAL_S2T" if res.is_mechanical_s2t else "IDIOMATIC"
+            print(
+                f"{verdict}: {res.exact_match_lines}/{res.compared_lines} lines "
+                f"({res.line_exact_pct * 100:.1f}% exact, trigram_jaccard={res.trigram_jaccard:.4f}, "
+                f"threshold={res.threshold:.2f})"
+            )
+        if args.check and res.is_mechanical_s2t:
             return 1
         return 0
 

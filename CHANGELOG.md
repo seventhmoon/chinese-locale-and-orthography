@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- **Mechanical S2T Mirror Detection (`s2t-check`):** Added `detect_mechanical_s2t` and the `zh-audit s2t-check <hans> <hant> [--threshold 0.50] [--check] [--json]` CLI subcommand to separate mechanical character-only Simplified-to-Traditional mirrors from idiomatic Traditional translations using exact T2S-normalized prose-line overlap and CJK trigram Jaccard similarity (excluding fenced code blocks, HTML tags, and both inline and reference-definition Unicode IRIs).
+- **OpenCC Regional Phrase Conversion (`--opencc-phrases`):** Added `--opencc-phrases` to `localize`, selecting OpenCC regional phrase configs (`s2hkp`, `s2twp`, `hk2sp`) with automatic graceful fallback to character/variant configs (`s2hk`, `s2tw`, `t2s`) when an older installed `opencc` package lacks phrase configs.
+- **Unicode UAX #44 CJK Radicals Supplement Normalization (`U+2E80`–`U+2EF3`):** Added a 42-entry `Equivalent_Unified_Ideograph` fallback table shared by `text-audit` and `localize` so standalone CJK Radicals Supplement code points without NFKC decomposition (such as `⻅` `U+2EC5` → `见`/`見` and `⻯` `U+2EEF` → `竜` → `龍`/`龙`) normalize cleanly instead of self-suggesting or being missed.
+- **Prose-Only Grammar & Redundancy Rules:** Added `GRAMMAR_DOUBLED_DE` (`的的`), `GRAMMAR_DOUBLED_BEI` (`被被` with quilt, vegetation, legal, and passive patient-noun guards), and `STYLE_ZHENGZAI_ZHONG` (flagging redundant `正在…中` while exempting locative `正在…的…中` clauses).
+- **Expanded Linguistic Shards & Domain Guards:**
+  - Expanded verified `strict_hant_to_hans` (3,374 pairs), `strict_hans_to_hant` (2,259 pairs), disunified Japanese Shinjitai/Kokuji codepoints (224 entries, with `公証行`/`芸芸眾生` carve-outs), Hong Kong `名從主人` proper-noun glyph carve-outs (+55 entries across streets, transit lines, and brands), and Traditional-in-Simplified citation exemptions (+21 entries).
+  - Added `cursor`, `source_file`, and `api_call` (`auto_localize: false`) entries to `regional_lexicon.json` plus hardened domain guards across `sign_in` (Windows Registry compounds), `default` (implicit-consent compounds), `byte` (proper nouns), `source_file` (`來源檔案`/`資源檔案`/`能源檔案`), `cursor` (SQL/IndexedDB cursors), and `api_call` (telecom/VoIP calls).
+
+### Fixed
+- **Unicode IRI & Bare URL Masking:** Replaced greedy `https?://\S+` masking with RFC-3986 ASCII bare-URL spans (stopping cleanly before trailing CJK prose) plus delimited Markdown inline link target and reference-definition Unicode IRI masking, eliminating false Traditional-in-Simplified bleed warnings on Wikipedia/MDN CJK URLs without swallowing bracketed prose.
+- **Markdown YAML Frontmatter & Linear Hugo Shortcode Masking:** Masked machine-metadata YAML frontmatter keys (`keywords`, `tags`, `slug`, `l10n`, etc.) while still auditing and localizing `title`/`description`/`summary` prose (carving outer YAML quotes and preserving `---` horizontal rules), and added O(N) linear Hugo non-prose shortcode pairing (`mermaid`, `highlight`, `code`, `rawhtml`) that skips code fences, inline backticks, and self-closing `file=` tags.
+- **Loanword Plural `-s` Identifier Boundaries:** Exempted identifier-glued tokens (`SIG-Apps`, `SIG Apps`, `Google Apps`, `Apps/v1`, `config.IDs`) while preserving detection of prose loanword plurals (`下載Apps`, `管理多个 Apps.`, `Apps/页面`).
+- **Guarded Localization & `auto_localize: false`:** Enforced `ignore_if_part_of` compound guards and `auto_localize: false` during `localize` so guarded compounds (`來源檔案`, `Windows 登錄檔`) and polysemous context-dependent terms (`呼叫`/`調用`) are never accidentally rewritten.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "description": "Character glyphs (HK_EDB vs. TW_MOE vs. CN_TGH), normative standard rules (ui vs. official/educational), verified 1-to-1 Hans<->Hant maps, 1-to-many conversion traps with cross-morpheme guards, 195+ disunified Japanese Shinjitai/Kokuji codepoints, grammar/numeral rules, collocations, and loanword rules.",
   "ambiguous_hans_chars": [
     "丑",
@@ -121,7 +121,28 @@
     "乾道",
     "乾元",
     "乾象",
-    "乾綱"
+    "乾綱",
+    "慰藉",
+    "狼藉",
+    "株式会社",
+    "乾清宫",
+    "繁體",
+    "正體",
+    "傳統中文",
+    "臺灣",
+    "台灣",
+    "澳門",
+    "廣東話",
+    "廣府話",
+    "粵語",
+    "遠傳電信",
+    "中華電信",
+    "電訊盈科",
+    "香港電訊",
+    "台北捷運",
+    "臺北捷運",
+    "高雄捷運",
+    "港鐵"
   ],
   "glyph_variants": [
     {
@@ -146,7 +167,20 @@
         "荷里活",
         "百里香",
         "卡路里",
-        "歇斯底里"
+        "歇斯底里",
+        "萬里",
+        "千里",
+        "百里",
+        "阿里",
+        "德里",
+        "里約",
+        "里斯本",
+        "裏番",
+        "裏世界",
+        "裏技",
+        "裏設定",
+        "裏結局",
+        "裏劇情"
       ],
       "hant_context_words": [
         "這裏",
@@ -232,7 +266,17 @@
       "TW_MOE": "衛",
       "CN_TGH": "卫",
       "carveouts": [
-        "澳門衛生局"
+        "澳門衛生局",
+        "澳門特別行政區政府衛生局",
+        "循道衛理",
+        "鳳凰衛視",
+        "陽光衛視",
+        "衛訊",
+        "王家衛",
+        "張衛健",
+        "衛蘭",
+        "衛詩",
+        "衛詩雅"
       ],
       "rationale": "HK EDB textbook standard prescribes '衞' (U+885E, e.g., '衞生', '衛星'); TW MoE prescribes '衛' (U+885B); commercial HK UI accepts both '衛' and '衞'."
     },
@@ -304,7 +348,13 @@
         "意麪",
         "意麵"
       ],
-      "carveouts": [],
+      "carveouts": [
+        "一幻拉麵",
+        "味千拉麵",
+        "翡翠拉麵小籠包",
+        "大班麵包西餅",
+        "英王麵包"
+      ],
       "rationale": "HK EDB prescribes '麪' (U+9EBA) while TW MoE prescribes '麵' (U+9EB5); commercial HK copy accepts '麵'."
     },
     {
@@ -314,7 +364,22 @@
       "HK_EDB_ui": "群",
       "TW_MOE": "群",
       "CN_TGH": "群",
-      "rationale": "HK EDB textbook orthography prescribes top-bottom '羣' (U+7FA3, '羣組', '人羣'), whereas commercial UI style guides (--standard ui) and TW MoE require left-right '群' (U+7FA4, '群組')."
+      "rationale": "HK EDB textbook orthography prescribes top-bottom '羣' (U+7FA3, '羣組', '人羣'), whereas commercial UI style guides (--standard ui) and TW MoE require left-right '群' (U+7FA4, '群組').",
+      "carveouts": [
+        "利群道",
+        "合群街",
+        "安群街",
+        "建群街",
+        "愛群道",
+        "樂群街",
+        "益群道",
+        "福群道",
+        "翠群徑",
+        "育群街",
+        "駿群路",
+        "鳳群徑",
+        "鳳群街"
+      ]
     },
     {
       "concept": "bed (牀/床)",
@@ -327,7 +392,22 @@
       ],
       "TW_MOE": "床",
       "CN_TGH": "床",
-      "carveouts": [],
+      "carveouts": [
+        "河床",
+        "海床",
+        "機床",
+        "車床",
+        "臨床",
+        "礦床",
+        "苗床",
+        "溫床",
+        "温床",
+        "牙床",
+        "冰床",
+        "雅蘭床褥",
+        "雅芳婷床褥",
+        "澳美斯床褥"
+      ],
       "rationale": "HK EDB textbook standard prescribes '牀' (U+7240, '起牀', '臨牀'), whereas TW MoE, PRC TGH, and commercial HK UI use '床'."
     },
     {
@@ -694,7 +774,10 @@
       "無変換",
       "代々木公園",
       "代々木",
-      "佐々木"
+      "佐々木",
+      "公証人",
+      "株式会社",
+      "変換/無変換"
     ],
     "codepoints": [
       {
@@ -2054,6 +2137,216 @@
         "hant": "默",
         "hans": "默",
         "rationale": "Disunified Japanese Shinjitai '黙' (U+9ED9); Chinese uses '默' (Hant) / '默' (Hans)."
+      },
+      {
+        "kanji": "塩",
+        "codepoint": "U+5869",
+        "hant": "鹽",
+        "hans": "盐",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '塩' (U+5869); Chinese uses '鹽' (Traditional) / '盐' (Simplified)."
+      },
+      {
+        "kanji": "寛",
+        "codepoint": "U+5BDB",
+        "hant": "寬",
+        "hans": "宽",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '寛' (U+5BDB); Chinese uses '寬' (Traditional) / '宽' (Simplified)."
+      },
+      {
+        "kanji": "懐",
+        "codepoint": "U+61D0",
+        "hant": "懷",
+        "hans": "怀",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '懐' (U+61D0); Chinese uses '懷' (Traditional) / '怀' (Simplified)."
+      },
+      {
+        "kanji": "辺",
+        "codepoint": "U+8FBA",
+        "hant": "邊",
+        "hans": "边",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '辺' (U+8FBA); Chinese uses '邊' (Traditional) / '边' (Simplified)."
+      },
+      {
+        "kanji": "転",
+        "codepoint": "U+8EE2",
+        "hant": "轉",
+        "hans": "转",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '転' (U+8EE2); Chinese uses '轉' (Traditional) / '转' (Simplified)."
+      },
+      {
+        "kanji": "伝",
+        "codepoint": "U+4F1D",
+        "hant": "傳",
+        "hans": "传",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '伝' (U+4F1D); Chinese uses '傳' (Traditional) / '传' (Simplified)."
+      },
+      {
+        "kanji": "鉄",
+        "codepoint": "U+9244",
+        "hant": "鐵",
+        "hans": "铁",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '鉄' (U+9244); Chinese uses '鐵' (Traditional) / '铁' (Simplified)."
+      },
+      {
+        "kanji": "実",
+        "codepoint": "U+5B9F",
+        "hant": "實",
+        "hans": "实",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '実' (U+5B9F); Chinese uses '實' (Traditional) / '实' (Simplified)."
+      },
+      {
+        "kanji": "沢",
+        "codepoint": "U+6CA2",
+        "hant": "澤",
+        "hans": "泽",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '沢' (U+6CA2); Chinese uses '澤' (Traditional) / '泽' (Simplified)."
+      },
+      {
+        "kanji": "円",
+        "codepoint": "U+5186",
+        "hant": "圓",
+        "hans": "圆",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '円' (U+5186); Chinese uses '圓' (Traditional) / '圆' (Simplified)."
+      },
+      {
+        "kanji": "総",
+        "codepoint": "U+7DCF",
+        "hant": "總",
+        "hans": "总",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '総' (U+7DCF); Chinese uses '總' (Traditional) / '总' (Simplified)."
+      },
+      {
+        "kanji": "覧",
+        "codepoint": "U+89A7",
+        "hant": "覽",
+        "hans": "览",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '覧' (U+89A7); Chinese uses '覽' (Traditional) / '览' (Simplified)."
+      },
+      {
+        "kanji": "証",
+        "codepoint": "U+8A3C",
+        "hant": "證",
+        "hans": "证",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '証' (U+8A3C); Chinese uses '證' (Traditional) / '证' (Simplified)."
+      },
+      {
+        "kanji": "豊",
+        "codepoint": "U+8C4A",
+        "hant": "豐",
+        "hans": "丰",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '豊' (U+8C4A); Chinese uses '豐' (Traditional) / '丰' (Simplified)."
+      },
+      {
+        "kanji": "賛",
+        "codepoint": "U+8CDB",
+        "hant": "贊",
+        "hans": "赞",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '賛' (U+8CDB); Chinese uses '贊' (Traditional) / '赞' (Simplified)."
+      },
+      {
+        "kanji": "錬",
+        "codepoint": "U+932C",
+        "hant": "鍊",
+        "hans": "炼",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '錬' (U+932C); Chinese uses '鍊' (Traditional) / '炼' (Simplified)."
+      },
+      {
+        "kanji": "関",
+        "codepoint": "U+95A2",
+        "hant": "關",
+        "hans": "关",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '関' (U+95A2); Chinese uses '關' (Traditional) / '关' (Simplified)."
+      },
+      {
+        "kanji": "斉",
+        "codepoint": "U+6589",
+        "hant": "齊",
+        "hans": "齐",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '斉' (U+6589); Chinese uses '齊' (Traditional) / '齐' (Simplified)."
+      },
+      {
+        "kanji": "亀",
+        "codepoint": "U+4E80",
+        "hant": "龜",
+        "hans": "龟",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '亀' (U+4E80); Chinese uses '龜' (Traditional) / '龟' (Simplified)."
+      },
+      {
+        "kanji": "尭",
+        "codepoint": "U+5C2D",
+        "hant": "堯",
+        "hans": "尧",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '尭' (U+5C2D); Chinese uses '堯' (Traditional) / '尧' (Simplified)."
+      },
+      {
+        "kanji": "両",
+        "codepoint": "U+4E21",
+        "hant": "兩",
+        "hans": "两",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '両' (U+4E21); Chinese uses '兩' (Traditional) / '两' (Simplified)."
+      },
+      {
+        "kanji": "仮",
+        "codepoint": "U+4EEE",
+        "hant": "假",
+        "hans": "假",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '仮' (U+4EEE); Chinese uses '假' (Traditional) / '假' (Simplified)."
+      },
+      {
+        "kanji": "効",
+        "codepoint": "U+52B9",
+        "hant": "效",
+        "hans": "效",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '効' (U+52B9); Chinese uses '效' (Traditional) / '效' (Simplified)."
+      },
+      {
+        "kanji": "恵",
+        "codepoint": "U+6075",
+        "hant": "惠",
+        "hans": "惠",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '恵' (U+6075); Chinese uses '惠' (Traditional) / '惠' (Simplified)."
+      },
+      {
+        "kanji": "歴",
+        "codepoint": "U+6B74",
+        "hant": "歷",
+        "hans": "历",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '歴' (U+6B74); Chinese uses '歷' (Traditional) / '历' (Simplified)."
+      },
+      {
+        "kanji": "浜",
+        "codepoint": "U+6D5C",
+        "hant": "濱",
+        "hans": "滨",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '浜' (U+6D5C); Chinese uses '濱' (Traditional) / '滨' (Simplified)."
+      },
+      {
+        "kanji": "瀬",
+        "codepoint": "U+702C",
+        "hant": "瀨",
+        "hans": "濑",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '瀬' (U+702C); Chinese uses '瀨' (Traditional) / '濑' (Simplified)."
+      },
+      {
+        "kanji": "県",
+        "codepoint": "U+770C",
+        "hant": "縣",
+        "hans": "县",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '県' (U+770C); Chinese uses '縣' (Traditional) / '县' (Simplified)."
+      },
+      {
+        "kanji": "覇",
+        "codepoint": "U+8987",
+        "hant": "霸",
+        "hans": "霸",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '覇' (U+8987); Chinese uses '霸' (Traditional) / '霸' (Simplified)."
+      },
+      {
+        "kanji": "鋳",
+        "codepoint": "U+92F3",
+        "hant": "鑄",
+        "hans": "铸",
+        "rationale": "Disunified Japanese Shinjitai/Kokuji '鋳' (U+92F3); Chinese uses '鑄' (Traditional) / '铸' (Simplified)."
       }
     ],
     "compounds": [
@@ -3259,6 +3552,37 @@
       "regex": "(?<![第初週周星期])(一、二|二、三|兩、三|两、三|三、四|三、五|四、五|五、六|六、七|七、八|八、九|九、十)(?=[天日年歲岁個个月週周次遍倍成張张件條条項项位名度分秒百千萬万億亿])",
       "strip_dunhao": true,
       "rationale": "GB/T 15835-2011 & Chinese punctuation norms omit the enumeration comma '、' between adjacent numerals expressing an approximation ('三五天', '七八十', not '三、五天')."
+    },
+    {
+      "id": "GRAMMAR_DOUBLED_DE",
+      "prose_only": true,
+      "confidence": "CONTEXT_DEPENDENT",
+      "severity": "LOW",
+      "regex": "(?<![目標标打])的的(?![確确答嗒咔喀])",
+      "hant_suggestion": "的",
+      "hans_suggestion": "的",
+      "rationale": "Accidental doubled particle '的的'; remove the duplicate '的'."
+    },
+    {
+      "id": "GRAMMAR_DOUBLED_BEI",
+      "prose_only": true,
+      "confidence": "CONTEXT_DEPENDENT",
+      "severity": "LOW",
+      "regex": "(?<![棉毛絨绒薄厚蓋盖錦锦絲丝蠶蚕羽植涼凉夏冬夾夹被])被{2,}(?![子單单套褥窩窝罩面裡里胎告試试測测控除乘減减加訪访執执保申上繼继監监撫抚捕動动迫害選选]|調用(?:方|者|端|的|函數|函式|方法|服務|對象|模組|程序)|调用(?:方|者|端|的|函数|方法|服务|对象|模块|程序)|呼叫(?:方|者|端|人)|請求(?:方|者|端|的)|请求(?:方|者|端|的)|管理(?:端|的|節點|节点|設備|设备|對象|对象|集群)|觀察(?:者|對象|的)|观察(?:者|对象|的)|代理|授權|授权|引用)",
+      "hant_suggestion": "被",
+      "hans_suggestion": "被",
+      "rationale": "Accidental doubled passive marker '被被'; remove the duplicate '被'."
+    },
+    {
+      "id": "STYLE_ZHENGZAI_ZHONG",
+      "prose_only": true,
+      "confidence": "CONTEXT_DEPENDENT",
+      "severity": "LOW",
+      "regex": "(?:目前)?正在(?:(?!的)[\\u3400-\\u4dbf\\u4e00-\\u9fff]){0,7}(?![途空雨水雪風风火山海林夢梦心手口眼耳腦脑家城村國国高初大小老年夜日月期集當当其之文書书畫画圖图影片劇剧歌樂乐話话語语])[\\u3400-\\u4dbf\\u4e00-\\u9fff]中(?=[，。！？；：、）)】》\\s]|$)",
+      "drop_trailing_char": true,
+      "hant_suggestion": "",
+      "hans_suggestion": "",
+      "rationale": "Redundant progressive framing '正在…中'; keep either '正在…' or '…中', not both."
     }
   ],
   "loanword_plural_strip": [
@@ -5505,7 +5829,19 @@
     "龙": "龍",
     "龚": "龔",
     "龛": "龕",
-    "龟": "龜"
+    "龟": "龜",
+    "宁": "寧",
+    "为": "為",
+    "圣": "聖",
+    "夸": "誇",
+    "踊": "踴",
+    "揾": "搵",
+    "伪": "偽",
+    "妫": "媯",
+    "沩": "溈",
+    "啰": "囉",
+    "镕": "鎔",
+    "垴": "堖"
   },
   "strict_hant_to_hans": {
     "丟": "丢",
@@ -8874,6 +9210,13 @@
     "澈": "彻",
     "後": "后",
     "硏": "研",
-    "粧": "妆"
+    "粧": "妆",
+    "徵": "征",
+    "藉": "借",
+    "於": "于",
+    "牴": "抵",
+    "摺": "折",
+    "夥": "伙",
+    "堖": "垴"
   }
 }

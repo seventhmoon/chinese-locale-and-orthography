@@ -5,8 +5,20 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .shards import Shards, normalize_standard
-from .text_engine import PLACEHOLDER_PATTERNS
+from .shards import Shards, is_guarded_by_compound, normalize_standard
+from .text_engine import (
+    CODE_FENCE_PATTERNS,
+    PLACEHOLDER_PATTERNS,
+    _MD_LINK_TARGET_URL_RE,
+    _MD_REF_DEF_URL_RE,
+    iter_hugo_shortcode_spans,
+    iter_yaml_frontmatter_excluded_spans,
+    normalize_kangxi_or_compat_char,
+)
+
+_KANGXI_COMPAT_RE = re.compile(
+    r"[\u2e80-\u2ef3\u2f00-\u2fd5\uf900-\ufaff\U0002f800-\U0002fa1f]"
+)
 
 _HK_SHARED_WITH_HANS = {"温", "脱", "税", "悦", "着", "線", "匯", "峰", "群", "啟", "研", "污", "才"}
 
@@ -107,12 +119,34 @@ def _apply_regional_word_forms(stage: str, prof_id: str, standard: str, shards: 
     return stage
 
 
+def _opencc_convert(
+    text: str, glyph_std: str, *, opencc_phrases: bool = False
+) -> tuple[str, str | None]:
+    """Run optional OpenCC conversion with graceful phrase-config fallback."""
+    try:
+        import opencc  # type: ignore
+    except ImportError:
+        return text, None
+    candidates = {
+        "HK_EDB": ("s2hkp", "s2hk") if opencc_phrases else ("s2hk",),
+        "TW_MOE": ("s2twp", "s2tw") if opencc_phrases else ("s2tw",),
+        "CN_TGH": ("hk2sp", "t2s") if opencc_phrases else ("t2s",),
+    }[glyph_std]
+    for cfg in candidates:
+        try:
+            return opencc.OpenCC(cfg).convert(text), cfg
+        except (OSError, ValueError, FileNotFoundError):
+            continue
+    return text, None
+
+
 def localize_text(
     source_text: str,
     target_profiles: list[str],
     standard_arg: str,
     shards: Shards,
     use_opencc: bool = False,
+    opencc_phrases: bool = False,
 ) -> dict[str, Any]:
     standard = normalize_standard(standard_arg, is_catalog=(standard_arg.lower() in {"ui", "commercial", "platform"}))
     if standard_arg.lower() == "auto":
@@ -138,11 +172,42 @@ def localize_text(
             }
         )
 
+    # 1a-0. YAML frontmatter machine metadata, code fences, Hugo shortcodes & delimited IRIs
+    for s_idx, e_idx in reversed(sorted(iter_yaml_frontmatter_excluded_spans(working))):
+        lit = working[s_idx:e_idx]
+        if lit:
+            token = f"__ZH_CARVEOUT_{len(protected)}__"
+            working = working[:s_idx] + token + working[e_idx:]
+            protected.append(
+                {"token": token, "original": lit, "type": "placeholder", "hant_hk": lit, "hant_tw": lit, "hans": lit}
+            )
+    for pat in CODE_FENCE_PATTERNS:
+        for m in list(pat.finditer(working)):
+            lit = m.group(0)
+            protect_span(lit, "placeholder", lit, lit, lit)
+    for s_idx, e_idx in reversed(sorted(iter_hugo_shortcode_spans(working))):
+        lit = working[s_idx:e_idx]
+        if lit:
+            token = f"__ZH_CARVEOUT_{len(protected)}__"
+            working = working[:s_idx] + token + working[e_idx:]
+            protected.append(
+                {"token": token, "original": lit, "type": "placeholder", "hant_hk": lit, "hant_tw": lit, "hans": lit}
+            )
+    for pat in (_MD_LINK_TARGET_URL_RE, _MD_REF_DEF_URL_RE):
+        for m in list(pat.finditer(working)):
+            lit = m.group("url")
+            protect_span(lit, "placeholder", lit, lit, lit)
+
     # 1a. Placeholders first
     for pat in PLACEHOLDER_PATTERNS:
         for m in list(pat.finditer(working)):
             lit = m.group(0)
             protect_span(lit, "placeholder", lit, lit, lit)
+
+    # Normalize Kangxi radicals & CJK Radicals Supplement (U+2E80-U+2EF3)
+    working = _KANGXI_COMPAT_RE.sub(
+        lambda m: normalize_kangxi_or_compat_char(m.group(0)), working
+    )
 
     # 1b. Book / statute / game titles 《…》: convert script only, preserve root wording
     for m in list(re.finditer(r"《[^》]+》", working)):
@@ -180,12 +245,13 @@ def localize_text(
                 )
 
     # 2. Build phrase tables from official_translations & regional_lexicon
-    phrase_rules: list[tuple[str, dict[str, str]]] = []
+    phrase_rules: list[tuple[str, dict[str, str], tuple[str, ...]]] = []
     for entry in shards.official["terms"]:
         trans = dict(entry["translations"])
         if standard == "ui":
             trans.update(entry.get("ui_overrides", {}))
         ctx_sensitive = set(entry.get("context_sensitive_sources", ()))
+        guards = tuple(entry.get("ignore_if_part_of", ()))
         all_forms = set(entry["translations"].values()) | set(entry.get("ui_overrides", {}).values())
         for forb_vals in entry.get("forbidden_by_profile", {}).values():
             all_forms.update(forb_vals)
@@ -203,19 +269,22 @@ def localize_text(
                             k: convert_script_only(full_geo.replace(src_form, v), "Hant" if "Hant" in k else "Hans", "TW_MOE" if "TW" in k else ("HK_EDB" if "Hant" in k else "CN_TGH"), shards, standard)
                             for k, v in trans.items()
                         }
-                        phrase_rules.append((full_geo, geo_map))
+                        phrase_rules.append((full_geo, geo_map, ()))
                 continue
             if len(src_form) >= 2:
-                phrase_rules.append((src_form, trans))
+                phrase_rules.append((src_form, trans, guards))
 
     for entry in shards.lexicon["entries"]:
+        if not entry.get("auto_localize", True):
+            continue
         trans = dict(entry["variants"])
+        guards = tuple(entry.get("ignore_if_part_of", ()))
         all_forms = set(trans.values())
         for forb_vals in entry.get("forbidden_by_profile", {}).values():
             all_forms.update(forb_vals)
         for src_form in all_forms:
             if len(src_form) >= 2:
-                phrase_rules.append((src_form, trans))
+                phrase_rules.append((src_form, trans, guards))
 
     disambig_common = [
         ("头发", {"Hant": "頭髮", "Hans": "头发"}),
@@ -258,6 +327,10 @@ def localize_text(
 
     phrase_rules.sort(key=lambda item: len(item[0]), reverse=True)
 
+    jp_cp_map = {
+        c["kanji"]: (c["hant"], c["hans"])
+        for c in shards.orthography["japanese_kanji_bleed"]["codepoints"]
+    }
     outputs: dict[str, str] = {}
     for prof_id in target_profiles:
         prof = shards.profiles_and_code["profiles"][prof_id]
@@ -267,12 +340,35 @@ def localize_text(
         # Step A: protect matched lexical/statutory phrases using fallback_chain
         stage = working
         phrase_tokens: list[tuple[str, str]] = []
-        for src_phrase, target_map in phrase_rules:
-            if src_phrase in stage:
-                resolved_val = _lookup_with_fallback(target_map, prof_id, shards)
-                if resolved_val is not None:
-                    ptok = f"__ZH_PHRASE_{len(phrase_tokens)}__"
-                    stage = stage.replace(src_phrase, ptok)
+        for src_phrase, target_map, guards in phrase_rules:
+            if src_phrase not in stage:
+                continue
+            resolved_val = _lookup_with_fallback(target_map, prof_id, shards)
+            if resolved_val is None:
+                continue
+            if not guards:
+                ptok = f"__ZH_PHRASE_{len(phrase_tokens)}__"
+                stage = stage.replace(src_phrase, ptok)
+                phrase_tokens.append((ptok, resolved_val))
+            else:
+                out_parts: list[str] = []
+                cursor = 0
+                replaced_any = False
+                ptok = f"__ZH_PHRASE_{len(phrase_tokens)}__"
+                while True:
+                    idx = stage.find(src_phrase, cursor)
+                    if idx == -1:
+                        out_parts.append(stage[cursor:])
+                        break
+                    out_parts.append(stage[cursor:idx])
+                    if is_guarded_by_compound(stage, idx, idx + len(src_phrase), guards):
+                        out_parts.append(src_phrase)
+                    else:
+                        out_parts.append(ptok)
+                        replaced_any = True
+                    cursor = idx + len(src_phrase)
+                if replaced_any:
+                    stage = "".join(out_parts)
                     phrase_tokens.append((ptok, resolved_val))
 
         for src_phrase, script_map in disambig_common:
@@ -281,14 +377,22 @@ def localize_text(
                 stage = stage.replace(src_phrase, ptok)
                 phrase_tokens.append((ptok, script_map[script]))
 
-        # Step B: script & glyph character conversion
-        if use_opencc:
-            try:
-                import opencc  # type: ignore
+        # Normalize any Japanese Shinjitai characters (e.g. from U+2EEF ⻯ -> 竜)
+        stage = "".join(
+            (jp_cp_map[ch][0] if script == "Hant" else jp_cp_map[ch][1])
+            if ch in jp_cp_map
+            else ch
+            for ch in stage
+        )
 
-                cfg = {"HK_EDB": "s2hk", "TW_MOE": "s2tw", "CN_TGH": "t2s"}[glyph_std]
-                stage = opencc.OpenCC(cfg).convert(stage)
-            except ImportError:
+        # Step B: script & glyph character conversion
+        if use_opencc or opencc_phrases:
+            converted, used_cfg = _opencc_convert(
+                stage, glyph_std, opencc_phrases=opencc_phrases
+            )
+            if used_cfg is not None:
+                stage = converted
+            else:
                 stage = convert_script_only(stage, script, glyph_std, shards, standard)
         else:
             stage = convert_script_only(stage, script, glyph_std, shards, standard)
@@ -313,8 +417,8 @@ def localize_text(
         else:
             stage = stage.replace("「", "“").replace("」", "”")
 
-        # Step F: restore carve-out spans
-        for item in protected:
+        # Step F: restore carve-out spans (LIFO so nested sentinels unwind cleanly)
+        for item in reversed(protected):
             if item["type"] == "placeholder":
                 val = item["original"]
             elif script == "Hans":

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 import re
+from typing import Any
 
 from .catalog import extract_keyed_catalog, extract_placeholders, extract_segments_from_file
 from .models import Finding, LineIndex, StyleOverlay, TextSegment, sort_findings
@@ -311,3 +313,141 @@ def run_bilingual_audit(
             )
 
     return sort_findings(all_findings)
+
+
+_S2T_FENCED_BLOCK_RE = re.compile(
+    r"(?m)^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1+[ \t]*(?:\n|$)"
+)
+_S2T_HTML_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+_S2T_SCRIPT_STYLE_RE = re.compile(
+    r"<script(?:\s[^>]*)?>[\s\S]*?</script\s*>|<style(?:\s[^>]*)?>[\s\S]*?</style\s*>",
+    re.IGNORECASE,
+)
+_S2T_HTML_TAG_RE = re.compile(r"<(?:[A-Za-z/]|!)[^>\n]*>")
+_S2T_CJK_SENTENCE_PUNCT = r"，。！？；：、（）【】《》「」『』“”"
+_S2T_MD_LINK_TARGET_RE = re.compile(
+    r"(?<=\])\(\s*(?:https?://[^()\s\n]+(?:\([^()\s\n]*\)[^()\s\n]*)*"
+    rf"|(?:(?:/|(?:\.\.?/))[^()\s\n{_S2T_CJK_SENTENCE_PUNCT}]+"
+    rf"(?:\([^()\s\n{_S2T_CJK_SENTENCE_PUNCT}]*\)"
+    rf"[^()\s\n{_S2T_CJK_SENTENCE_PUNCT}]*)*))"
+    r"(?=[ \t]*\)|[ \t]+[\"'(\n])"
+)
+_S2T_MD_REF_DEF_URL_RE = re.compile(
+    r"(?m)^[ \t]*\[[^\]\n]{1,120}\]:[ \t]*"
+    rf"<?https?://[^\s>\n{_S2T_CJK_SENTENCE_PUNCT}]+>?"
+    r"(?=[ \t]*(?:$|[\"'(\r\n]))"
+)
+_S2T_URL_RE = re.compile(r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+")
+_S2T_CJK_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+_S2T_MIN_CJK_PER_LINE = 6
+_S2T_EXTRA_HANT_TO_HANS: dict[str, str] = {
+    "啟": "启",
+    "啓": "启",
+    "爲": "为",
+    "著": "着",
+    "後": "后",
+    "乾": "干",
+    "麪": "面",
+    "闆": "板",
+    "湧": "涌",
+    "綫": "线",
+    "衆": "众",
+    "鷄": "鸡",
+    "硏": "研",
+    "粧": "妆",
+    "菓": "果",
+    "峯": "峰",
+    "汙": "污",
+    "衹": "只",
+    "祇": "只",
+    "麼": "么",
+    "麽": "么",
+    "牠": "它",
+    "妳": "你",
+    "囉": "啰",
+}
+
+
+@dataclasses.dataclass(frozen=True)
+class MechanicalS2tResult:
+    """Similarity metrics for detecting mechanical S2T Traditional conversions."""
+
+    compared_lines: int
+    exact_match_lines: int
+    line_exact_pct: float
+    trigram_jaccard: float
+    threshold: float
+    is_mechanical_s2t: bool
+    sample_matches: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "compared_lines": self.compared_lines,
+            "exact_match_lines": self.exact_match_lines,
+            "line_exact_pct": round(self.line_exact_pct, 4),
+            "trigram_jaccard": round(self.trigram_jaccard, 4),
+            "threshold": self.threshold,
+            "is_mechanical_s2t": self.is_mechanical_s2t,
+            "sample_matches": list(self.sample_matches),
+        }
+
+
+def _normalize_prose_for_s2t(text: str, t2s_table: dict[int, str]) -> tuple[tuple[str, ...], str]:
+    stripped = _S2T_FENCED_BLOCK_RE.sub("", text)
+    stripped = _S2T_SCRIPT_STYLE_RE.sub("", stripped)
+    stripped = _S2T_HTML_COMMENT_RE.sub("", stripped)
+    stripped = _S2T_HTML_TAG_RE.sub("", stripped)
+    stripped = _S2T_MD_LINK_TARGET_RE.sub("(", stripped)
+    stripped = _S2T_MD_REF_DEF_URL_RE.sub("", stripped)
+    stripped = _S2T_URL_RE.sub("", stripped)
+    lines: list[str] = []
+    cjk_chars: list[str] = []
+    for raw_line in stripped.splitlines():
+        line_cjk = "".join(_S2T_CJK_CHAR_RE.findall(raw_line)).translate(t2s_table)
+        if line_cjk:
+            cjk_chars.append(line_cjk)
+            if len(line_cjk) >= _S2T_MIN_CJK_PER_LINE:
+                lines.append(line_cjk)
+    return tuple(lines), "".join(cjk_chars)
+
+
+def _char_trigrams(stream: str) -> frozenset[str]:
+    if len(stream) < 3:
+        return frozenset({stream}) if stream else frozenset()
+    return frozenset(stream[idx : idx + 3] for idx in range(len(stream) - 2))
+
+
+def detect_mechanical_s2t(
+    hans_text: str,
+    hant_text: str,
+    shards: Shards | None = None,
+    *,
+    line_exact_threshold: float = 0.50,
+) -> MechanicalS2tResult:
+    """Detect whether a Traditional document is a mechanical S2T mirror of a Simplified doc."""
+    if isinstance(line_exact_threshold, bool) or not 0.0 < line_exact_threshold <= 1.0:
+        raise ValueError(f"line_exact_threshold must be in (0.0, 1.0], got {line_exact_threshold!r}.")
+    loaded = shards if shards is not None else Shards()
+    merged_t2s = dict(loaded.orthography.get("strict_hant_to_hans", {}))
+    for src_ch, dst_ch in _S2T_EXTRA_HANT_TO_HANS.items():
+        merged_t2s.setdefault(src_ch, dst_ch)
+    t2s_table = str.maketrans(merged_t2s)
+    hans_lines, hans_cjk = _normalize_prose_for_s2t(hans_text, t2s_table)
+    hant_lines, hant_cjk = _normalize_prose_for_s2t(hant_text, t2s_table)
+    hans_set = set(hans_lines)
+    matches = [ln for ln in hant_lines if ln in hans_set]
+    compared = len(hant_lines)
+    exact_pct = (len(matches) / compared) if compared else 0.0
+    tri_hans = _char_trigrams(hans_cjk)
+    tri_hant = _char_trigrams(hant_cjk)
+    union_len = len(tri_hans | tri_hant)
+    jaccard = (len(tri_hans & tri_hant) / union_len) if union_len else 0.0
+    return MechanicalS2tResult(
+        compared_lines=compared,
+        exact_match_lines=len(matches),
+        line_exact_pct=exact_pct,
+        trigram_jaccard=jaccard,
+        threshold=line_exact_threshold,
+        is_mechanical_s2t=(compared > 0 and exact_pct >= line_exact_threshold),
+        sample_matches=tuple(dict.fromkeys(matches))[:5],
+    )
