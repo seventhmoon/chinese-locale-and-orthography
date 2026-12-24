@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-24
+
+### Fixed
+- **RAM Lexicon Guard Precision (`memory_ram`):** Replaced the overly broad `"內存取"` exclusion in `references/regional_lexicon.json` with explicit locative `X內+存取` compounds (`站內存取`, `國內存取`, `境內存取`, `館內存取`, etc.) so genuine RAM fetches (`從內存取資料`, `CPU從內存取指令`, `內存取決於`, `內存取證`, `內存取樣`) are accurately flagged and localized to `記憶體` in `zh-Hant-HK` and `zh-Hant-TW`.
+- **Prose Proofing Register Boundary Guard:** Clarified in `SKILL.md` and `references/grammar_style_and_tone_guide.md` that `formal_swc` register checks defer to `zh-audit`, preventing agents from manually flagging established shared written terms (such as everyday time nouns `今年`, `今日`, `夜晚`, `禮拜`) or CLI-exempt compounds as colloquialisms.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chinese-locale-and-orthography"
-version = "1.2.0"
+version = "1.2.1"
 description = "Agent skill and CLI for 4-axis Chinese & Cantonese locale, orthography, regional lexicon, romanization, and UI localization auditing."
 readme = "README.md"
 license = {text = "MIT"}

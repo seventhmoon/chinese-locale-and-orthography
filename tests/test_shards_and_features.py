@@ -566,6 +566,27 @@ class ShardsAndFeaturesTest(unittest.TestCase):
         self.assertIn("Windows 登錄檔", loc_safe["localizations"]["zh-Hant-TW"])
         self.assertIn("來源檔案", loc_safe["localizations"]["zh-Hant-TW"])
 
+        # 9. v1.2.1 memory_ram fetch vs locative X內+存取 guard precision
+        rc_mem, out_mem, _ = run_cli(
+            "text-audit",
+            "--profile",
+            "zh-Hant-TW",
+            "--text",
+            "CPU從內存取指令，從內存取資料，內存取決於硬體設定；站內存取與國內存取維持不變。",
+            "--json",
+        )
+        self.assertEqual(rc_mem, 0)
+        parsed_mem = json.loads(out_mem)
+        mem_hits = [
+            d
+            for d in (
+                parsed_mem.get("certain_defects", [])
+                + parsed_mem.get("context_dependent", [])
+            )
+            if d.get("found") == "內存"
+        ]
+        self.assertEqual(len(mem_hits), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
