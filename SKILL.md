@@ -198,7 +198,10 @@ findings against these seven invariants:
     calques (`我們走先` → `我們先走`, `好過預期` → `比預期好`, `給一份報告我` → `給我一份報告`)
     in `formal_swc` while skipping XML comments, `@meta` keys,
     `translatable="false"`, placeholders, and B2C HK consumer CTAs (`下次先`,
-    `多買多慳`, `搵工`) under `--standard ui`; in `colloquial_yue`, enforce CUHK /
+    `多買多慳`, `搵工`) under `--standard ui`; defer `formal_swc` register boundaries
+    to the CLI so shared written words (such as common time/calendar nouns
+    `今年`/`今日`/`夜晚`/`禮拜`) and CLI-guarded compounds are not manually flagged as
+    colloquialisms during prose proofing; in `colloquial_yue`, enforce CUHK /
     Words.hk / LSHK `正字` (`山旮旯`/`山卡罅`, `我哋嘅`, `唔該`, `一嚿水`, `咁多`, `畀錢`, `瞓覺`,
     `返工`, `食晒` vs. `防曬`, `嘥時間`, `諗下`, `搵工`, `呃錢`, `早唞`, `𠝹刀`, `撳掣`, `揀嘢`,
     `亂噏`, `噉樣`) without applying Mandarin `的`/`地`/`得` rules (see

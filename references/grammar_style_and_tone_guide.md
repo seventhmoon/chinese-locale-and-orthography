@@ -8,7 +8,7 @@ Use this checklist alongside deterministic `zh-audit text-audit` output when per
 
 Before applying any grammatical or stylistic edit, verify the active `register`:
 
-- **`formal_swc` (`書面語`)**: Apply Standard Written Chinese grammar rules below (`的`/`地`/`得` structural particles, Mandarin-compatible classifiers, ban on unquoted Cantonese particles `嘅`/`咁`/`咗`/`喺`/`冇` and syntactic calques `走先`/`好過`/`給一份報告我`).
+- **`formal_swc` (`書面語`)**: Apply Standard Written Chinese grammar rules below (`的`/`地`/`得` structural particles, Mandarin-compatible classifiers, ban on unquoted Cantonese particles `嘅`/`咁`/`咗`/`喺`/`冇` and syntactic calques `走先`/`好過`/`給一份報告我`). Defer `formal_swc` register boundaries to `zh-audit`: reserve prose colloquialism flags for unmistakable informal slang or sentence-final particles (`搞定`, `蠻好`, `超讚`, `啦`/`喔`/`耶`), and never manually re-flag CLI-exempt compounds or standard pan-Chinese written words (such as everyday time nouns `今年`, `今日`, `夜晚`, `禮拜`) as Cantonese or colloquial drift.
 - **`colloquial_yue` (`粵文`, e.g., `yue-Hant-HK`)**: **Do NOT apply Standard Written Chinese `的`/`地`/`得` or Mandarin syntactic rules.** Written Cantonese legitimately uses:
   - Possessive/attributive `嘅` (`我哋嘅設定`, never `我哋既設定`), manner `咁` (`慢慢咁行`), degree `咁` (`咁好`) vs. demonstrative `噉` (`噉樣`), and resultative `得` (`做得好`).
   - Post-verbal adverbs (`行先`, `試下先`), comparative `Adj + 過 + NP` (`快過以前`), and double-object `畀 + DO + IO` (`畀份報告我`).
