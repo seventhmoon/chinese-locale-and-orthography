@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "description": "Everyday and technical software regional lexicon across zh-Hant-HK, zh-Hant-MO, zh-Hant-TW, zh-Hans-CN, zh-Hans-SG, and zh-Hans-MY, including cross-morpheme compound guards and bilingual English disambiguation.",
   "entries": [
     {
@@ -15,10 +15,30 @@
         "zh-Hans-MY": "默认"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["默認"],
-        "zh-Hant-MO": ["默認"],
-        "zh-Hant-TW": ["默認"]
-      }
+        "zh-Hant-HK": [
+          "默認"
+        ],
+        "zh-Hant-MO": [
+          "默認"
+        ],
+        "zh-Hant-TW": [
+          "默認"
+        ]
+      },
+      "ignore_if_part_of": [
+        "等於默認",
+        "視同默認",
+        "視為默認",
+        "變相默認",
+        "形同默認",
+        "默認了",
+        "默認事實",
+        "默認同意",
+        "默認允許",
+        "默認接受",
+        "默認存在",
+        "默認關係"
+      ]
     },
     {
       "id": "settings",
@@ -33,11 +53,31 @@
         "zh-Hans-MY": "设置"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["默認設置", "系統設置", "偏好設置"],
-        "zh-Hant-MO": ["默認設置", "系統設置", "偏好設置"],
-        "zh-Hant-TW": ["默認設置", "系統設置", "偏好設置", "設置"]
+        "zh-Hant-HK": [
+          "默認設置",
+          "系統設置",
+          "偏好設置"
+        ],
+        "zh-Hant-MO": [
+          "默認設置",
+          "系統設置",
+          "偏好設置"
+        ],
+        "zh-Hant-TW": [
+          "默認設置",
+          "系統設置",
+          "偏好設置",
+          "設置"
+        ]
       },
-      "ignore_if_part_of": ["設置於", "設置在", "設置了", "設置路障", "設置專區", "設置機構"]
+      "ignore_if_part_of": [
+        "設置於",
+        "設置在",
+        "設置了",
+        "設置路障",
+        "設置專區",
+        "設置機構"
+      ]
     },
     {
       "id": "preferences",
@@ -52,8 +92,12 @@
         "zh-Hans-MY": "偏好设置"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["首選項"],
-        "zh-Hant-TW": ["首選項"]
+        "zh-Hant-HK": [
+          "首選項"
+        ],
+        "zh-Hant-TW": [
+          "首選項"
+        ]
       }
     },
     {
@@ -69,11 +113,26 @@
         "zh-Hans-MY": "内存"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["內存"],
-        "zh-Hant-MO": ["內存"],
-        "zh-Hant-TW": ["內存"]
+        "zh-Hant-HK": [
+          "內存"
+        ],
+        "zh-Hant-MO": [
+          "內存"
+        ],
+        "zh-Hant-TW": [
+          "內存"
+        ]
       },
-      "ignore_if_part_of": ["內存取", "國內存款", "體內存在", "店內存放", "期內存續", "境內存款", "短期內存", "室內存放"]
+      "ignore_if_part_of": [
+        "內存取",
+        "國內存款",
+        "體內存在",
+        "店內存放",
+        "期內存續",
+        "境內存款",
+        "短期內存",
+        "室內存放"
+      ]
     },
     {
       "id": "flash_memory",
@@ -88,8 +147,12 @@
         "zh-Hans-MY": "闪存"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["閃存"],
-        "zh-Hant-TW": ["閃存"]
+        "zh-Hant-HK": [
+          "閃存"
+        ],
+        "zh-Hant-TW": [
+          "閃存"
+        ]
       }
     },
     {
@@ -105,9 +168,15 @@
         "zh-Hans-MY": "缓存"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["緩存"],
-        "zh-Hant-MO": ["緩存"],
-        "zh-Hant-TW": ["緩存"]
+        "zh-Hant-HK": [
+          "緩存"
+        ],
+        "zh-Hant-MO": [
+          "緩存"
+        ],
+        "zh-Hant-TW": [
+          "緩存"
+        ]
       }
     },
     {
@@ -123,12 +192,23 @@
         "zh-Hans-MY": "软件"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["軟體"],
-        "zh-Hant-MO": ["軟體"],
-        "zh-Hant-TW": ["軟件"],
-        "zh-Hans-CN": ["软体"]
+        "zh-Hant-HK": [
+          "軟體"
+        ],
+        "zh-Hant-MO": [
+          "軟體"
+        ],
+        "zh-Hant-TW": [
+          "軟件"
+        ],
+        "zh-Hans-CN": [
+          "软体"
+        ]
       },
-      "ignore_if_part_of": ["軟體動物", "软体动物"]
+      "ignore_if_part_of": [
+        "軟體動物",
+        "软体动物"
+      ]
     },
     {
       "id": "hardware",
@@ -143,10 +223,18 @@
         "zh-Hans-MY": "硬件"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["硬體"],
-        "zh-Hant-MO": ["硬體"],
-        "zh-Hant-TW": ["硬件"],
-        "zh-Hans-CN": ["硬体"]
+        "zh-Hant-HK": [
+          "硬體"
+        ],
+        "zh-Hant-MO": [
+          "硬體"
+        ],
+        "zh-Hant-TW": [
+          "硬件"
+        ],
+        "zh-Hans-CN": [
+          "硬体"
+        ]
       }
     },
     {
@@ -162,8 +250,12 @@
         "zh-Hans-MY": "固件"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["固件"],
-        "zh-Hant-TW": ["固件"]
+        "zh-Hant-HK": [
+          "固件"
+        ],
+        "zh-Hant-TW": [
+          "固件"
+        ]
       }
     },
     {
@@ -192,8 +284,13 @@
         "zh-Hans-MY": "硅"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["硅谷"],
-        "zh-Hant-TW": ["硅谷", "矽晶片硅"]
+        "zh-Hant-HK": [
+          "硅谷"
+        ],
+        "zh-Hant-TW": [
+          "硅谷",
+          "矽晶片硅"
+        ]
       }
     },
     {
@@ -209,9 +306,15 @@
         "zh-Hans-MY": "硅谷"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["硅谷"],
-        "zh-Hant-TW": ["硅谷"],
-        "zh-Hans-CN": ["矽谷"]
+        "zh-Hant-HK": [
+          "硅谷"
+        ],
+        "zh-Hant-TW": [
+          "硅谷"
+        ],
+        "zh-Hans-CN": [
+          "矽谷"
+        ]
       }
     },
     {
@@ -227,9 +330,17 @@
         "zh-Hans-MY": "字节"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["字節"],
-        "zh-Hant-TW": ["字節"]
-      }
+        "zh-Hant-HK": [
+          "字節"
+        ],
+        "zh-Hant-TW": [
+          "字節"
+        ]
+      },
+      "ignore_if_part_of": [
+        "字節跳動",
+        "字节跳动"
+      ]
     },
     {
       "id": "bit",
@@ -257,7 +368,9 @@
         "zh-Hans-MY": "字符串"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["字符串"]
+        "zh-Hant-TW": [
+          "字符串"
+        ]
       }
     },
     {
@@ -273,7 +386,9 @@
         "zh-Hans-MY": "源代码"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["源代碼"]
+        "zh-Hant-TW": [
+          "源代碼"
+        ]
       }
     },
     {
@@ -302,7 +417,9 @@
         "zh-Hans-MY": "人工智能"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["人工智能"]
+        "zh-Hant-TW": [
+          "人工智能"
+        ]
       }
     },
     {
@@ -318,8 +435,13 @@
         "zh-Hans-MY": "分辨率"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["分辨率"],
-        "zh-Hant-TW": ["分辨率", "解像度"]
+        "zh-Hant-HK": [
+          "分辨率"
+        ],
+        "zh-Hant-TW": [
+          "分辨率",
+          "解像度"
+        ]
       }
     },
     {
@@ -335,8 +457,12 @@
         "zh-Hans-MY": "硬盘"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["硬盤"],
-        "zh-Hant-TW": ["硬盤"]
+        "zh-Hant-HK": [
+          "硬盤"
+        ],
+        "zh-Hant-TW": [
+          "硬盤"
+        ]
       }
     },
     {
@@ -352,7 +478,9 @@
         "zh-Hans-MY": "U盘"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["U盤"]
+        "zh-Hant-TW": [
+          "U盤"
+        ]
       }
     },
     {
@@ -368,8 +496,12 @@
         "zh-Hans-MY": "宽频"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["寬帶"],
-        "zh-Hant-TW": ["寬帶"]
+        "zh-Hant-HK": [
+          "寬帶"
+        ],
+        "zh-Hant-TW": [
+          "寬帶"
+        ]
       }
     },
     {
@@ -385,10 +517,18 @@
         "zh-Hans-MY": "网络"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["網路"],
-        "zh-Hant-MO": ["網路"],
-        "zh-Hant-TW": ["網絡"],
-        "zh-Hans-CN": ["网路"]
+        "zh-Hant-HK": [
+          "網路"
+        ],
+        "zh-Hant-MO": [
+          "網路"
+        ],
+        "zh-Hant-TW": [
+          "網絡"
+        ],
+        "zh-Hans-CN": [
+          "网路"
+        ]
       }
     },
     {
@@ -404,8 +544,12 @@
         "zh-Hans-MY": "互联网"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["網際網路"],
-        "zh-Hant-TW": ["互聯網"]
+        "zh-Hant-HK": [
+          "網際網路"
+        ],
+        "zh-Hant-TW": [
+          "互聯網"
+        ]
       }
     },
     {
@@ -434,8 +578,12 @@
         "zh-Hans-MY": "相关资讯"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["相關信息"],
-        "zh-Hant-TW": ["相關信息"]
+        "zh-Hant-HK": [
+          "相關信息"
+        ],
+        "zh-Hant-TW": [
+          "相關信息"
+        ]
       }
     },
     {
@@ -451,8 +599,12 @@
         "zh-Hans-MY": "资讯科技"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["信息技術"],
-        "zh-Hant-TW": ["信息技術"]
+        "zh-Hant-HK": [
+          "信息技術"
+        ],
+        "zh-Hant-TW": [
+          "信息技術"
+        ]
       }
     },
     {
@@ -468,11 +620,25 @@
         "zh-Hans-MY": "视频"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["視頻"],
-        "zh-Hant-MO": ["視頻"],
-        "zh-Hant-TW": ["視頻"]
+        "zh-Hant-HK": [
+          "視頻"
+        ],
+        "zh-Hant-MO": [
+          "視頻"
+        ],
+        "zh-Hant-TW": [
+          "視頻"
+        ]
       },
-      "ignore_if_part_of": ["電視頻道", "影視頻道", "視訊頻道", "衛視頻道", "收視頻道", "監視頻道", "透視頻率"]
+      "ignore_if_part_of": [
+        "電視頻道",
+        "影視頻道",
+        "視訊頻道",
+        "衛視頻道",
+        "收視頻道",
+        "監視頻道",
+        "透視頻率"
+      ]
     },
     {
       "id": "audio",
@@ -487,10 +653,22 @@
         "zh-Hans-MY": "音频"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["音頻"],
-        "zh-Hant-TW": ["音頻"]
+        "zh-Hant-HK": [
+          "音頻"
+        ],
+        "zh-Hant-TW": [
+          "音頻"
+        ]
       },
-      "ignore_if_part_of": ["語音頻率", "聲音頻率", "高音頻率", "低音頻率", "超音頻", "錄音頻道", "影音頻道"]
+      "ignore_if_part_of": [
+        "語音頻率",
+        "聲音頻率",
+        "高音頻率",
+        "低音頻率",
+        "超音頻",
+        "錄音頻道",
+        "影音頻道"
+      ]
     },
     {
       "id": "folder",
@@ -505,8 +683,12 @@
         "zh-Hans-MY": "文件夹"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["文件夾"],
-        "zh-Hant-TW": ["文件夾"]
+        "zh-Hant-HK": [
+          "文件夾"
+        ],
+        "zh-Hant-TW": [
+          "文件夾"
+        ]
       }
     },
     {
@@ -522,7 +704,9 @@
         "zh-Hans-MY": "快捷方式"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["快捷方式"]
+        "zh-Hant-TW": [
+          "快捷方式"
+        ]
       }
     },
     {
@@ -551,7 +735,9 @@
         "zh-Hans-MY": "截屏"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["截屏"]
+        "zh-Hant-TW": [
+          "截屏"
+        ]
       }
     },
     {
@@ -567,7 +753,9 @@
         "zh-Hans-MY": "全屏"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["全屏"]
+        "zh-Hant-TW": [
+          "全屏"
+        ]
       }
     },
     {
@@ -622,9 +810,15 @@
         "zh-Hans-MY": "服务器"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["服務器"],
-        "zh-Hant-MO": ["服務器"],
-        "zh-Hant-TW": ["服務器"]
+        "zh-Hant-HK": [
+          "服務器"
+        ],
+        "zh-Hant-MO": [
+          "服務器"
+        ],
+        "zh-Hant-TW": [
+          "服務器"
+        ]
       }
     },
     {
@@ -640,7 +834,9 @@
         "zh-Hans-MY": "数据库"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["數據庫"]
+        "zh-Hant-TW": [
+          "數據庫"
+        ]
       }
     },
     {
@@ -656,8 +852,12 @@
         "zh-Hans-MY": "鼠标"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["鼠標"],
-        "zh-Hant-TW": ["鼠標"]
+        "zh-Hant-HK": [
+          "鼠標"
+        ],
+        "zh-Hant-TW": [
+          "鼠標"
+        ]
       }
     },
     {
@@ -673,8 +873,12 @@
         "zh-Hans-MY": "打印机"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["印表機"],
-        "zh-Hant-TW": ["打印機"]
+        "zh-Hant-HK": [
+          "印表機"
+        ],
+        "zh-Hant-TW": [
+          "打印機"
+        ]
       }
     },
     {
@@ -690,7 +894,9 @@
         "zh-Hans-MY": "扫描仪"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["掃描儀"]
+        "zh-Hant-TW": [
+          "掃描儀"
+        ]
       }
     },
     {
@@ -719,8 +925,14 @@
         "zh-Hans-MY": "粘贴"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["粘貼", "黏貼"],
-        "zh-Hant-TW": ["粘貼", "黏貼"]
+        "zh-Hant-HK": [
+          "粘貼",
+          "黏貼"
+        ],
+        "zh-Hant-TW": [
+          "粘貼",
+          "黏貼"
+        ]
       }
     },
     {
@@ -736,7 +948,9 @@
         "zh-Hans-MY": "剪切"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["剪切"]
+        "zh-Hant-TW": [
+          "剪切"
+        ]
       }
     },
     {
@@ -752,7 +966,9 @@
         "zh-Hans-MY": "刷新"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["刷新頁面"]
+        "zh-Hant-TW": [
+          "刷新頁面"
+        ]
       }
     },
     {
@@ -768,8 +984,12 @@
         "zh-Hans-MY": "加载中"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["加載中"],
-        "zh-Hant-TW": ["加載中"]
+        "zh-Hant-HK": [
+          "加載中"
+        ],
+        "zh-Hant-TW": [
+          "加載中"
+        ]
       }
     },
     {
@@ -785,7 +1005,9 @@
         "zh-Hans-MY": "上传"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["上載"]
+        "zh-Hant-TW": [
+          "上載"
+        ]
       }
     },
     {
@@ -801,8 +1023,14 @@
         "zh-Hans-MY": "链接"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["鏈接", "超鏈接"],
-        "zh-Hant-TW": ["鏈接", "超鏈接"]
+        "zh-Hant-HK": [
+          "鏈接",
+          "超鏈接"
+        ],
+        "zh-Hant-TW": [
+          "鏈接",
+          "超鏈接"
+        ]
       }
     },
     {
@@ -818,7 +1046,10 @@
         "zh-Hans-MY": "二维码"
       },
       "alternates": {
-        "zh-Hant-TW": ["行動條碼", "QR Code"]
+        "zh-Hant-TW": [
+          "行動條碼",
+          "QR Code"
+        ]
       }
     },
     {
@@ -834,10 +1065,48 @@
         "zh-Hans-MY": "登录"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["登錄"],
-        "zh-Hant-TW": ["登錄"]
+        "zh-Hant-HK": [
+          "登錄"
+        ],
+        "zh-Hant-TW": [
+          "登錄"
+        ]
       },
-      "ignore_if_part_of": ["登錄號", "登錄檔", "登錄編輯程式", "名冊登錄", "世界遺產登錄"]
+      "ignore_if_part_of": [
+        "登錄號",
+        "登錄檔",
+        "登錄編輯程式",
+        "名冊登錄",
+        "世界遺產登錄",
+        "實價登錄",
+        "發票登錄",
+        "保固登錄",
+        "活動登錄",
+        "序號登錄",
+        "戶籍登錄",
+        "產品登錄",
+        "會員登錄",
+        "抽獎登錄",
+        "登錄發票",
+        "登錄序號",
+        "登錄資料",
+        "登錄號碼",
+        "登錄字號",
+        "登錄編號",
+        "登錄證",
+        "登錄表",
+        "登錄名冊",
+        "登錄於",
+        "登錄機碼",
+        "登錄值",
+        "系統登錄檔",
+        "系統登錄編輯程式",
+        "系統登錄機碼",
+        "Windows 登錄",
+        "Windows登錄",
+        "登錄簿",
+        "登錄資料夾"
+      ]
     },
     {
       "id": "postal_code",
@@ -852,8 +1121,12 @@
         "zh-Hans-MY": "邮政编码"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["郵遞區號"],
-        "zh-Hant-TW": ["郵政編碼"]
+        "zh-Hant-HK": [
+          "郵遞區號"
+        ],
+        "zh-Hant-TW": [
+          "郵政編碼"
+        ]
       },
       "notes": "Hong Kong and Macau do not use domestic postal codes; keep postal code fields optional when region=HK or MO."
     },
@@ -883,7 +1156,9 @@
         "zh-Hans-MY": "厘米"
       },
       "forbidden_by_profile": {
-        "zh-Hant-TW": ["厘米"]
+        "zh-Hant-TW": [
+          "厘米"
+        ]
       }
     },
     {
@@ -899,8 +1174,12 @@
         "zh-Hans-MY": "驾驶执照"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["駕駛證"],
-        "zh-Hant-TW": ["駕駛證"]
+        "zh-Hant-HK": [
+          "駕駛證"
+        ],
+        "zh-Hant-TW": [
+          "駕駛證"
+        ]
       }
     },
     {
@@ -916,8 +1195,12 @@
         "zh-Hans-MY": "这部手机"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["這支手機"],
-        "zh-Hant-TW": ["這部手機"]
+        "zh-Hant-HK": [
+          "這支手機"
+        ],
+        "zh-Hant-TW": [
+          "這部手機"
+        ]
       }
     },
     {
@@ -933,9 +1216,17 @@
         "zh-Hans-MY": "德士"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["計程車", "出租車"],
-        "zh-Hant-TW": ["的士", "出租車"],
-        "zh-Hans-SG": ["出租车"]
+        "zh-Hant-HK": [
+          "計程車",
+          "出租車"
+        ],
+        "zh-Hant-TW": [
+          "的士",
+          "出租車"
+        ],
+        "zh-Hans-SG": [
+          "出租车"
+        ]
       }
     },
     {
@@ -951,8 +1242,12 @@
         "zh-Hans-MY": "巴士"
       },
       "forbidden_by_profile": {
-        "zh-Hant-HK": ["公交車"],
-        "zh-Hant-TW": ["公交車"]
+        "zh-Hant-HK": [
+          "公交車"
+        ],
+        "zh-Hant-TW": [
+          "公交車"
+        ]
       }
     },
     {
@@ -1084,13 +1379,204 @@
         "zh-Hans-SG": "酸奶",
         "zh-Hans-MY": "酸奶"
       }
+    },
+    {
+      "id": "cursor",
+      "english": "cursor",
+      "category": "computing",
+      "confidence": "CONTEXT_DEPENDENT",
+      "variants": {
+        "zh-Hant-HK": "游標",
+        "zh-Hant-MO": "游標",
+        "zh-Hant-TW": "游標",
+        "zh-Hans-CN": "光标",
+        "zh-Hans-SG": "光标",
+        "zh-Hans-MY": "光标"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-HK": [
+          "光標"
+        ],
+        "zh-Hant-TW": [
+          "光標"
+        ],
+        "zh-Hans-CN": [
+          "游标"
+        ]
+      },
+      "ignore_if_part_of": [
+        "旅游标",
+        "游标卡尺",
+        "游標卡尺",
+        "游标尺",
+        "游標尺",
+        "数据库游标",
+        "數據庫游標",
+        "指定游标",
+        "指定游標",
+        "游标中的",
+        "游標中的",
+        "SQL游标",
+        "SQL游標",
+        "游标对象",
+        "游標對象",
+        "打开游标",
+        "打開游標",
+        "关闭游标",
+        "關閉游標",
+        "创建游标",
+        "建立游標",
+        "游标请求",
+        "游標請求",
+        "游标接口",
+        "游標介面",
+        "游标实例",
+        "游標實例",
+        "游标遍历",
+        "游標遍歷",
+        "游标迭代",
+        "游標迭代",
+        "隐式游标",
+        "显式游标",
+        "静态游标",
+        "动态游标",
+        "服务端游标",
+        "客户端游标",
+        "只读游标",
+        "键游标",
+        "键值游标",
+        "事务游标",
+        "结果集游标",
+        "游标分页",
+        "游標分頁",
+        "荧光标",
+        "曝光标"
+      ]
+    },
+    {
+      "id": "source_file",
+      "english": "source file",
+      "category": "computing",
+      "variants": {
+        "zh-Hant-HK": "原始檔案",
+        "zh-Hant-MO": "原始檔案",
+        "zh-Hant-TW": "原始檔",
+        "zh-Hans-CN": "源文件",
+        "zh-Hans-SG": "源文件",
+        "zh-Hans-MY": "源文件"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-TW": [
+          "源文件",
+          "源檔案"
+        ],
+        "zh-Hans-CN": [
+          "原始档",
+          "原始档案"
+        ]
+      },
+      "ignore_if_part_of": [
+        "來源檔案",
+        "資源檔案",
+        "能源檔案",
+        "來源文件",
+        "資源文件",
+        "能源文件"
+      ]
+    },
+    {
+      "id": "api_call",
+      "english": "function / API call",
+      "category": "computing",
+      "confidence": "CONTEXT_DEPENDENT",
+      "auto_localize": false,
+      "variants": {
+        "zh-Hant-HK": "調用",
+        "zh-Hant-MO": "調用",
+        "zh-Hant-TW": "呼叫",
+        "zh-Hans-CN": "调用",
+        "zh-Hans-SG": "调用",
+        "zh-Hans-MY": "调用"
+      },
+      "forbidden_by_profile": {
+        "zh-Hant-TW": [
+          "調用"
+        ],
+        "zh-Hans-CN": [
+          "呼叫"
+        ]
+      },
+      "ignore_if_part_of": [
+        "呼叫方",
+        "被呼叫方",
+        "被呼叫者",
+        "被呼叫人",
+        "被呼叫端",
+        "呼叫中心",
+        "呼叫转移",
+        "呼叫轉移",
+        "呼叫前转",
+        "呼叫前轉",
+        "呼叫等待",
+        "呼叫保持",
+        "呼叫建立",
+        "呼叫限制",
+        "呼叫拦截",
+        "呼叫攔截",
+        "呼叫号码",
+        "呼叫號碼",
+        "呼叫器",
+        "正在呼叫",
+        "呼叫中",
+        "呼叫失败",
+        "呼叫失敗",
+        "取消呼叫",
+        "呼叫按钮",
+        "呼叫按鈕",
+        "一键呼叫",
+        "一鍵呼叫",
+        "呼叫客服",
+        "呼叫救援",
+        "呼叫救护车",
+        "呼叫救護車",
+        "语音呼叫",
+        "語音呼叫",
+        "视频呼叫",
+        "視訊呼叫",
+        "电话呼叫",
+        "電話呼叫",
+        "紧急呼叫",
+        "緊急呼叫",
+        "发起呼叫",
+        "發起呼叫",
+        "接听呼叫",
+        "接聽呼叫",
+        "挂断呼叫",
+        "掛斷呼叫",
+        "呼叫铃声",
+        "呼叫鈴聲",
+        "呼叫记录",
+        "呼叫記錄",
+        "呼叫者",
+        "呼出呼叫",
+        "呼入呼叫",
+        "国际呼叫",
+        "國際呼叫",
+        "調用資金",
+        "調用人力",
+        "調用警力",
+        "調用軍隊",
+        "調用物資"
+      ]
     }
   ],
   "bilingual_homographs": [
     {
       "id": "BILINGUAL_PROFILE_VS_PII",
       "source_regex": "(?i)^\\s*(?:user\\s+)?profile(?:\\s+page|\\s+settings)?\\s*$",
-      "profiles": ["zh-Hans-CN"],
+      "profiles": [
+        "zh-Hans-CN"
+      ],
       "wrong_target": "个人信息",
       "suggestion": "个人资料",
       "rationale": "Inzh-Hans-CN UI, 'User Profile' is '个人资料' (or '个人主页'), whereas '个人信息' specifically translates 'Personal Information (PII)'."
@@ -1098,7 +1584,9 @@
     {
       "id": "BILINGUAL_PII_IN_CN",
       "source_regex": "(?i)\\bpersonal\\s+(?:information|data)\\b",
-      "profiles": ["zh-Hans-CN"],
+      "profiles": [
+        "zh-Hans-CN"
+      ],
       "wrong_target": "个人资料",
       "suggestion": "个人信息",
       "rationale": "PRC statutory terminology (PIPL) translates 'Personal Information / Personal Data' as '个人信息'."
@@ -1106,7 +1594,11 @@
     {
       "id": "BILINGUAL_UNINSTALL_VS_OFFLOAD",
       "source_regex": "(?i)^\\s*uninstall(?:\\s+app)?\\s*$",
-      "profiles": ["zh-Hant-HK", "zh-Hant-MO", "zh-Hant-TW"],
+      "profiles": [
+        "zh-Hant-HK",
+        "zh-Hant-MO",
+        "zh-Hant-TW"
+      ],
       "wrong_target": "卸載",
       "suggestion": "解除安裝",
       "rationale": "In Traditional Chinese UI, 'Uninstall' is '解除安裝'; '卸載' translates technical 'offload / unmount'."

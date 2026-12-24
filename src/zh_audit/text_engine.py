@@ -9,6 +9,55 @@ from .catalog import DOUBLE_ESCAPED_ENTITY_RE
 from .models import Finding, LineIndex, StyleOverlay, TextSegment, segment_span_location
 from .shards import Shards, is_guarded_by_compound
 
+# RFC-3986 ASCII bare URLs stop cleanly before trailing CJK prose; delimited
+# Markdown inline/reference targets mask Unicode IRIs (e.g. Wikipedia paths).
+_CJK_SENTENCE_PUNCT = r"，。！？；：、（）【】《》「」『』“”"
+_BARE_ASCII_URL_RE = re.compile(
+    r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+"
+)
+_MD_LINK_TARGET_URL_RE = re.compile(
+    r"(?<=\])\(\s*"
+    r"(?P<url>(?:https?://[^()\s\n]+"
+    r"(?:\([^()\s\n]*\)[^()\s\n]*)*"
+    rf"|(?:(?:/|(?:\.\.?/))[^()\s\n{_CJK_SENTENCE_PUNCT}]+"
+    rf"(?:\([^()\s\n{_CJK_SENTENCE_PUNCT}]*\)"
+    rf"[^()\s\n{_CJK_SENTENCE_PUNCT}]*)*)))"
+    r"(?=[ \t]*\)|[ \t]+[\"'(\n])"
+)
+_MD_REF_DEF_URL_RE = re.compile(
+    r"(?m)^[ \t]*\[[^\]\n]{1,120}\]:[ \t]*"
+    rf"<?(?P<url>https?://[^\s>\n{_CJK_SENTENCE_PUNCT}]+)>?"
+    r"(?=[ \t]*(?:$|[\"'(\r\n]))"
+)
+_YAML_FRONTMATTER_OPEN_RE = re.compile(r"^\ufeff?---[ \t]*\r?\n")
+_YAML_FRONTMATTER_CLOSE_RE = re.compile(r"\r?\n(?P<delim>---[ \t]*(?:\r?\n|$))")
+_YAML_FRONTMATTER_KEY_RE = re.compile(
+    r"^(?P<key>[A-Za-z0-9_.-]+):(?=[ \t]|$)(?P<sep>[ \t]*)(?P<rest>.*)$"
+)
+_YAML_BLOCK_SCALAR_ONLY_RE = re.compile(
+    r"^[>|](?:[+-]\d*|\d+[+-]?)?[ \t]*(?:#.*)?$"
+)
+_YAML_FRONTMATTER_PROSE_KEYS = frozenset({
+    "title",
+    "short-title",
+    "short_title",
+    "description",
+    "summary",
+    "subtitle",
+    "linktitle",
+    "link_title",
+    "excerpt",
+    "headline",
+    "caption",
+})
+_HUGO_SHORTCODE_TOKEN_RE = re.compile(
+    r"\{\{(?P<delim>[<%])\s*(?P<slash>/)?\s*"
+    r"(?P<tag>mermaid|highlight|code|rawhtml)\b(?P<attrs>[^}>%\n]*?)"
+    r"(?P<end>[>%])\}\}",
+    re.IGNORECASE,
+)
+_HUGO_CODE_SELF_CLOSING_RE = re.compile(r"\bfile\s*=|/\s*$", re.IGNORECASE)
+
 PLACEHOLDER_PATTERNS = (
     re.compile(r"<xliff:g\b[^>]*>.*?</xliff:g>", re.DOTALL),
     re.compile(r"<ph\b[^>]*>.*?</ph>", re.DOTALL),
@@ -16,9 +65,188 @@ PLACEHOLDER_PATTERNS = (
     re.compile(r"%(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?[sdifFeEgGxXoOcpaA@%]"),
     re.compile(r"\{\{[^{}\n]+\}\}"),
     re.compile(r"\{[A-Za-z0-9_., :#/-]+\}"),
-    re.compile(r"https?://\S+"),
+    _BARE_ASCII_URL_RE,
     re.compile(r"\\[nrt\"'\\]"),
 )
+
+# Unicode UAX #44 Equivalent_Unified_Ideograph fallback for standalone CJK
+# Radicals Supplement code points (U+2E80-U+2EF3) without NFKC decomposition.
+CJK_RADICAL_SUPPLEMENT_TO_UNIFIED: dict[str, str] = {
+    "\u2e81": "厂",
+    "\u2e84": "乙",
+    "\u2e8a": "卜",
+    "\u2e9c": "日",
+    "\u2e9d": "月",
+    "\u2ea0": "民",
+    "\u2ea7": "牛",
+    "\u2eac": "示",
+    "\u2eb6": "羊",
+    "\u2ec1": "虎",
+    "\u2ec4": "西",
+    "\u2ec5": "见",
+    "\u2ec6": "角",
+    "\u2ec9": "贝",
+    "\u2ecb": "车",
+    "\u2ed1": "長",
+    "\u2ed3": "长",
+    "\u2ed4": "门",
+    "\u2ed7": "雨",
+    "\u2ed8": "青",
+    "\u2ed9": "韦",
+    "\u2eda": "页",
+    "\u2edb": "风",
+    "\u2edc": "飞",
+    "\u2edd": "食",
+    "\u2ee2": "马",
+    "\u2ee3": "骨",
+    "\u2ee4": "鬼",
+    "\u2ee5": "鱼",
+    "\u2ee6": "鸟",
+    "\u2ee7": "卤",
+    "\u2ee8": "麦",
+    "\u2ee9": "黄",
+    "\u2eea": "黾",
+    "\u2eeb": "斉",
+    "\u2eec": "齐",
+    "\u2eed": "歯",
+    "\u2eee": "齿",
+    "\u2eef": "竜",
+    "\u2ef0": "龙",
+    "\u2ef1": "龜",
+    "\u2ef2": "亀",
+}
+
+
+def normalize_kangxi_or_compat_char(raw_ch: str) -> str:
+    """Normalize Kangxi radicals, CJK Radicals Supplement, and compat ideographs."""
+    nfkc = unicodedata.normalize("NFKC", raw_ch)
+    if nfkc != raw_ch and len(nfkc) == 1 and CJK_CHAR_RE.match(nfkc):
+        return nfkc
+    return CJK_RADICAL_SUPPLEMENT_TO_UNIFIED.get(raw_ch, raw_ch)
+
+
+def iter_yaml_frontmatter_excluded_spans(text: str) -> list[tuple[int, int]]:
+    """Mask YAML frontmatter machine metadata while leaving title/description prose."""
+    open_match = _YAML_FRONTMATTER_OPEN_RE.match(text)
+    if open_match is None:
+        return []
+    body_start = open_match.end()
+    close_match = _YAML_FRONTMATTER_CLOSE_RE.search(
+        text, body_start, min(len(text), body_start + 8192)
+    )
+    if close_match is None:
+        return []
+    body_end = close_match.start()
+    has_key = False
+    for raw_line in text[body_start:body_end].splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if raw_line[0] in (" ", "\t"):
+            if not has_key:
+                return []
+            continue
+        if _YAML_FRONTMATTER_KEY_RE.match(raw_line) is not None:
+            has_key = True
+        elif has_key and (raw_line == "-" or raw_line.startswith(("- ", "-\t"))):
+            continue
+        else:
+            return []
+    if not has_key:
+        return []
+    spans: list[tuple[int, int]] = [(0, body_start), close_match.span("delim")]
+    pos = body_start
+    in_prose_key = False
+    while pos < body_end:
+        nl = text.find("\n", pos, body_end)
+        line_end = body_end if nl < 0 else nl + 1
+        raw_line = text[pos:line_end].rstrip("\r\n")
+        content_end = pos + len(raw_line)
+        key_match = _YAML_FRONTMATTER_KEY_RE.match(raw_line)
+        if key_match is not None:
+            key_name = key_match.group("key").lower()
+            rest = key_match.group("rest")
+            in_prose_key = key_name in _YAML_FRONTMATTER_PROSE_KEYS
+            if in_prose_key:
+                rest_stripped = rest.strip()
+                if not rest_stripped or _YAML_BLOCK_SCALAR_ONLY_RE.match(rest_stripped):
+                    spans.append((pos, line_end))
+                else:
+                    rest_start = pos + key_match.start("rest")
+                    rtrim_end = rest_start + len(rest.rstrip(" \t"))
+                    q_close = -1
+                    if rtrim_end - rest_start >= 2 and text[rest_start] in ('"', "'"):
+                        q_ch = text[rest_start]
+                        if text[rtrim_end - 1] == q_ch:
+                            q_close = rtrim_end - 1
+                        else:
+                            comment_idx = text.find("#", rest_start + 1, rtrim_end)
+                            if comment_idx > rest_start + 1:
+                                before_c = text[rest_start:comment_idx].rstrip(" \t")
+                                if len(before_c) >= 2 and before_c[-1] == q_ch:
+                                    q_close = rest_start + len(before_c) - 1
+                    if q_close > rest_start:
+                        spans.append((pos, rest_start + 1))
+                        spans.append((q_close, q_close + 1))
+                        if q_close + 1 < content_end:
+                            spans.append((q_close + 1, content_end))
+                    else:
+                        spans.append((pos, rest_start))
+            else:
+                spans.append((pos, line_end))
+        else:
+            stripped = raw_line.strip()
+            if not in_prose_key or stripped.startswith("#"):
+                spans.append((pos, line_end))
+        pos = line_end
+    return spans
+
+
+def iter_hugo_shortcode_spans(text: str) -> list[tuple[int, int]]:
+    """Linearly pair Hugo non-prose shortcodes outside already-masked blocks."""
+    if "{{" not in text:
+        return []
+    spans: list[tuple[int, int]] = []
+    pending: dict[tuple[str, str], tuple[int, int]] = {}
+    for match in _HUGO_SHORTCODE_TOKEN_RE.finditer(text):
+        start, end = match.span()
+        delim = match.group("delim")
+        end_delim = match.group("end")
+        if (delim == "<" and end_delim != ">") or (delim == "%" and end_delim != "%"):
+            continue
+        tag = match.group("tag").lower()
+        if match.group("slash"):
+            opener = pending.pop((tag, delim), None)
+            if opener is not None:
+                spans.append((opener[0], end))
+        else:
+            attrs = match.group("attrs") or ""
+            if attrs.rstrip().endswith("/") or (
+                tag == "code" and _HUGO_CODE_SELF_CLOSING_RE.search(attrs)
+            ):
+                continue
+            pending[(tag, delim)] = (start, end)
+    return spans
+
+
+def mask_ranges(text: str, ranges: list[tuple[int, int]]) -> str:
+    if not ranges:
+        return text
+    chars = list(text)
+    n = len(chars)
+    for start, end in ranges:
+        for idx in range(max(0, start), min(n, end)):
+            if chars[idx] != "\n":
+                chars[idx] = "\x00"
+    return "".join(chars)
+
+
+def mask_delimited_urls(text: str) -> str:
+    ranges: list[tuple[int, int]] = []
+    for pat in (_MD_LINK_TARGET_URL_RE, _MD_REF_DEF_URL_RE):
+        for m in pat.finditer(text):
+            ranges.append(m.span("url"))
+    return mask_ranges(text, ranges)
 
 CODE_FENCE_PATTERNS = (
     re.compile(r"```.*?```", re.DOTALL),
@@ -114,8 +342,11 @@ def audit_segment(
     seg_index = LineIndex(seg.text, seg.base_line, seg.base_col)
 
     work = seg.text
+    if not seg.is_catalog:
+        work = mask_ranges(work, iter_yaml_frontmatter_excluded_spans(work))
     if not seg.is_catalog and not include_code_fences:
         work = mask_spans(work, CODE_FENCE_PATTERNS)
+        work = mask_ranges(work, iter_hugo_shortcode_spans(work))
 
     # Pre-placeholder corruption checks (fullwidth ％s, U+FFFD, double-escaped entities, Android bare %)
     claimed: list[bool] = [False] * len(seg.text)
@@ -270,7 +501,8 @@ def audit_segment(
                 "Formatted Android string mixes format specifiers with an unescaped '%', throwing UnknownFormatConversionException at runtime.",
             )
 
-    # Mask placeholders & genuine Japanese/Korean exemplar spans
+    # Mask delimited Unicode IRIs, placeholders, & genuine Japanese/Korean spans
+    work = mask_delimited_urls(work)
     work = mask_spans(work, PLACEHOLDER_PATTERNS)
     work = mask_spans(work, KANA_HANGUL_SPAN_PATTERNS)
 
@@ -303,13 +535,21 @@ def audit_segment(
     # 0c. Unicode Kangxi Radicals, CJK Compatibility Ideographs & iteration mark 々 (F1)
     strict_s2t = shards.orthography["strict_hans_to_hant"]
     strict_t2s = shards.orthography["strict_hant_to_hans"]
+    jp_codepoint_map = {
+        c["kanji"]: (c["hant"], c["hans"])
+        for c in shards.orthography["japanese_kanji_bleed"]["codepoints"]
+    }
     for idx, ch in enumerate(work_carved):
         if ch == "\x00":
             continue
         cp = ord(ch)
         if _is_kangxi_or_cjk_compat(cp):
-            norm = unicodedata.normalize("NFKC", ch)
-            if script == "Hans":
+            norm = normalize_kangxi_or_compat_char(ch)
+            if norm == ch:
+                continue
+            if norm in jp_codepoint_map:
+                norm = jp_codepoint_map[norm][0] if script == "Hant" else jp_codepoint_map[norm][1]
+            elif script == "Hans":
                 norm = "".join(strict_t2s.get(c, c) for c in norm)
             else:
                 norm = "".join(strict_s2t.get(c, c) for c in norm)
@@ -323,7 +563,7 @@ def audit_segment(
                 "unicode_normalization",
                 ch,
                 norm,
-                f"{block_label} U+{cp:04X} breaks string matching, search, and font rendering; normalize via NFKC to '{norm}' (U+{ord(norm[0]):04X}).",
+                f"{block_label} U+{cp:04X} breaks string matching, search, and font rendering; normalize to '{norm}' (U+{ord(norm[0]):04X}).",
                 authority="UNICODE_UAX15",
             )
         elif ch == "々":
@@ -473,10 +713,15 @@ def audit_segment(
             )
 
     for g_rule, g_pat in shards.compiled_grammar_rules:
-        for m in g_pat.finditer(work_carved):
+        if g_rule.get("prose_only") and seg.is_catalog:
+            continue
+        scan_buf = mask_spans(work_carved, QUOTED_SPEECH_PATTERNS) if g_rule.get("prose_only") else work_carved
+        for m in g_pat.finditer(scan_buf):
             found_span = seg.text[m.start() : m.end()]
             if g_rule.get("strip_dunhao"):
                 sug = found_span.replace("、", "")
+            elif g_rule.get("drop_trailing_char"):
+                sug = found_span[:-1]
             else:
                 tmpl = g_rule["hant_suggestion"] if script == "Hant" else g_rule["hans_suggestion"]
                 sug = tmpl
@@ -514,14 +759,30 @@ def audit_segment(
     # Loanword plural -s adjacent to CJK characters
     for lw, pat in shards.compiled_loanwords:
         for m in pat.finditer(work_carved):
+            grp = "w1" if m.group("w1") is not None else "w2"
+            w_start, w_end = m.span(grp)
+            tok = seg.text[w_start:w_end]
+            if tok == "Apps" and any(
+                w_start >= len(pfx)
+                and seg.text[w_start - len(pfx) : w_start].lower() == pfx
+                and (
+                    w_start == len(pfx)
+                    or not (
+                        seg.text[w_start - len(pfx) - 1].isascii()
+                        and seg.text[w_start - len(pfx) - 1].isalpha()
+                    )
+                )
+                for pfx in ("google ", "sig ")
+            ):
+                continue
             claim_and_record(
-                m.start(),
-                m.end(),
+                w_start,
+                w_end,
                 "LOANWORD_PLURAL_S",
                 "CERTAIN",
                 "MEDIUM",
                 "loanword_style",
-                seg.text[m.start() : m.end()],
+                tok,
                 lw,
                 f"Strip English plural '-s' on loanword '{lw}' in Chinese sentences.",
             )
@@ -739,14 +1000,16 @@ def audit_segment(
         forbid_list = entry.get("forbidden_by_profile", {}).get(profile_id, ())
         expected = entry["variants"].get(profile_id, "")
         guards = entry.get("ignore_if_part_of", ())
+        entry_conf = entry.get("confidence", "CERTAIN")
+        entry_sev = "MEDIUM" if entry_conf == "CONTEXT_DEPENDENT" else "HIGH"
         for wrong in forbid_list:
             scan_literal(
                 work_no_titles,
                 wrong,
                 expected,
                 f"REGIONAL_LEXICON_{entry['id'].upper()}",
-                "CERTAIN",
-                "HIGH",
+                entry_conf,
+                entry_sev,
                 "regional_lexicon",
                 f"Regional vocabulary mismatch for '{entry['english']}': {profile_id} uses '{expected}' rather than '{wrong}'.",
                 ignore_compounds=guards,

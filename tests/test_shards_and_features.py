@@ -419,6 +419,153 @@ class ShardsAndFeaturesTest(unittest.TestCase):
         self.assertEqual(region["startColumn"], 1)
         self.assertEqual(region["endColumn"], 3)
 
+    def test_v120_radicals_iris_yaml_hugo_s2t_opencc_and_guards(self) -> None:
+        from unittest import mock
+
+        from zh_audit.bilingual import detect_mechanical_s2t
+        from zh_audit.localize import localize_text
+
+        # 1. CJK Radicals Supplement (U+2E80-U+2EF3) without NFKC decomposition
+        rc, out, err = run_cli(
+            "text-audit", "--text", "常⻅问题、⻯图腾与⻗⺜", "--profile", "zh-Hans-CN", "--json"
+        )
+        self.assertEqual(rc, 0, err)
+        rad_map = {
+            d["found"]: d["suggestion"]
+            for d in json.loads(out)["certain_defects"]
+            if d["rule_id"] == "UNICODE_COMPAT_OR_KANGXI_RADICAL"
+        }
+        self.assertEqual(rad_map, {"⻅": "见", "⻯": "龙", "⻗": "雨", "⺜": "日"})
+        loc_rad = localize_text("常⻅问题与⻯图腾", ["zh-Hans-CN", "zh-Hant-TW"], "official", self.shards)
+        self.assertEqual(loc_rad["localizations"]["zh-Hans-CN"], "常见问题与龙图腾")
+        self.assertEqual(loc_rad["localizations"]["zh-Hant-TW"], "常見問題與龍圖騰")
+
+        # 2. Delimited Unicode IRI masking vs bare URL trailing CJK prose
+        md_iri = (
+            "请参考[数字签名](https://zh.wikipedia.org/wiki/數位簽章)和"
+            "[C语言](https://zh.wikipedia.org/wiki/C_(程式語言))以及"
+            "[指南](/zh-TW/docs/網頁開發)。\n"
+            "[ref]: https://zh.wikipedia.org/wiki/作業系統"
+        )
+        _, out_iri, _ = run_cli("text-audit", "--text", md_iri, "--profile", "zh-Hans-CN", "--json")
+        self.assertEqual(json.loads(out_iri)["certain_defects"], [])
+        _, out_bare, _ = run_cli(
+            "text-audit", "--text", "看https://example.com網路[註](這裡有軟體)", "--profile", "zh-Hans-CN", "--json"
+        )
+        bare_founds = {d["found"] for d in json.loads(out_bare)["certain_defects"]}
+        self.assertLessEqual({"網", "軟", "體"}, bare_founds)
+
+        # 3. YAML frontmatter machine-key masking & quoted title prose auditing
+        fm_doc = (
+            "---\n"
+            'title: "Flutter 軟體教學"\n'
+            "description: 探索網路與熱重載。\n"
+            "keywords: 调试,热重载,Flutter\n"
+            "tags:\n"
+            "- 调试,测试\n"
+            "---\n"
+            "正文内容。\n"
+        )
+        _, out_fm, _ = run_cli("text-audit", "--text", fm_doc, "--profile", "zh-Hans-CN", "--json")
+        fm_res = json.loads(out_fm)
+        self.assertNotIn("HALFWIDTH_CJK_PUNCTUATION", {d["rule_id"] for d in fm_res["certain_defects"]})
+        self.assertLessEqual({"軟", "體", "網"}, {d["found"] for d in fm_res["certain_defects"]})
+        loc_fm = localize_text(fm_doc, ["zh-Hans-CN"], "official", self.shards)["localizations"]["zh-Hans-CN"]
+        self.assertIn("keywords: 调试,热重载,Flutter", loc_fm)
+        self.assertIn("软件教学", loc_fm)
+
+        # Horizontal rules `---` must not blind normal prose
+        hr_doc = "---\n\nNote: 這裡有軟體問題。\n\n普通正文。\n---\n"
+        _, out_hr, _ = run_cli("text-audit", "--text", hr_doc, "--profile", "zh-Hans-CN", "--json")
+        self.assertIn("軟", {d["found"] for d in json.loads(out_hr)["certain_defects"]})
+
+        # 4. Hugo mermaid/code shortcodes masked linearly outside backticks
+        hugo_doc = (
+            "{{< mermaid >}}\nsequenceDiagram\n  张三 ->> 李四: 你好,世界\n{{</ mermaid >}}\n"
+            '{{< code file="a.yaml" >}}\n这里提到網路。\n'
+            "使用 `{{< highlight go >}}` 开始：這裡有軟體。用 `{{< /highlight >}}` 结束。\n"
+        )
+        _, out_hg, _ = run_cli("text-audit", "--text", hugo_doc, "--profile", "zh-Hans-CN", "--json")
+        hg_defects = json.loads(out_hg)["certain_defects"]
+        self.assertNotIn("HALFWIDTH_CJK_PUNCTUATION", {d["rule_id"] for d in hg_defects})
+        self.assertLessEqual({"網", "軟", "體"}, {d["found"] for d in hg_defects})
+
+        # 5. Prose grammar rules: GRAMMAR_DOUBLED_DE, GRAMMAR_DOUBLED_BEI, STYLE_ZHENGZAI_ZHONG
+        gram_txt = (
+            "这里的的示例被被拒绝；棉被被洗净，地表植被被破坏，该参数会被被调用函数修改。"
+            "将数据卷投射到正在运行的容器中，该功能目前正在开发中。"
+        )
+        _, out_gr, _ = run_cli("text-audit", "--text", gram_txt, "--profile", "zh-Hans-CN", "--json")
+        adv = json.loads(out_gr)["context_dependent_advisories"]
+        adv_rules = [d["rule_id"] for d in adv]
+        self.assertEqual(adv_rules.count("GRAMMAR_DOUBLED_DE"), 1)
+        self.assertEqual(adv_rules.count("GRAMMAR_DOUBLED_BEI"), 1)
+        self.assertEqual(adv_rules.count("STYLE_ZHENGZAI_ZHONG"), 1)
+
+        # 6. Loanword plural -s boundaries (SIG Apps / Google Apps / Apps/v1 exempt)
+        _, out_lw_ok, _ = run_cli(
+            "text-audit",
+            "--text",
+            "联系SIG Apps与使用Google Apps社区，启用 Apps/v1 并检查 config.IDs。",
+            "--profile",
+            "zh-Hans-CN",
+            "--json",
+        )
+        self.assertNotIn("LOANWORD_PLURAL_S", {d["rule_id"] for d in json.loads(out_lw_ok)["certain_defects"]})
+        _, out_lw_bad, _ = run_cli(
+            "text-audit", "--text", "管理多个 Apps 和 Cookies，以及 Apps/页面。", "--profile", "zh-Hans-CN", "--json"
+        )
+        lw_hits = [d["found"] for d in json.loads(out_lw_bad)["certain_defects"] if d["rule_id"] == "LOANWORD_PLURAL_S"]
+        self.assertEqual(lw_hits, ["Apps", "Cookies", "Apps"])
+
+        # 7. s2t-check CLI & API (Unicode IRIs stripped)
+        with tempfile.TemporaryDirectory() as tmp:
+            p_cn = Path(tmp) / "README_zh-CN.md"
+            p_tw = Path(tmp) / "README_zh-TW.md"
+            p_cn.write_text("这是一个用于测试机械简繁转换检测器的示例文档段落。\n第二行内容同样包含足够的中文字符用于比对。\n", encoding="utf-8")
+            p_tw.write_text("這是一個用於測試機械簡繁轉換檢測器的示例文檔段落。\n第二行內容同樣包含足夠的中文字符用於比對。\n", encoding="utf-8")
+            rc_s2t, out_s2t, _ = run_cli("s2t-check", str(p_cn), str(p_tw), "--check", "--json")
+            self.assertEqual(rc_s2t, 1)
+            self.assertTrue(json.loads(out_s2t)["is_mechanical_s2t"])
+        s2t_iri = detect_mechanical_s2t(
+            "[数字](https://zh.wikipedia.org/wiki/數位簽章演算法標準)\n[ref]: https://zh.wikipedia.org/wiki/作業系統核心架構",
+            "[數位](https://zh.wikipedia.org/wiki/數位簽章演算法標準)\n[ref]: https://zh.wikipedia.org/wiki/作業系統核心架構",
+            shards=self.shards,
+        )
+        self.assertEqual(s2t_iri.compared_lines, 0)
+        self.assertFalse(s2t_iri.is_mechanical_s2t)
+
+        # 8. --opencc-phrases fallback (s2hkp -> s2hk) & lexicon auto_localize=False safety
+        tried: list[str] = []
+
+        class _FakeOpenCC:
+            def OpenCC(self, cfg: str):
+                tried.append(cfg)
+                if cfg == "s2hkp":
+                    raise ValueError("missing s2hkp")
+
+                class _Conv:
+                    def convert(self, s: str) -> str:
+                        return s.replace("书", "書")
+
+                return _Conv()
+
+        with mock.patch.dict(sys.modules, {"opencc": _FakeOpenCC()}):
+            res_occ = localize_text("书本", ["zh-Hant-HK"], "official", self.shards, opencc_phrases=True)
+        self.assertEqual(tried, ["s2hkp", "s2hk"])
+        self.assertEqual(res_occ["localizations"]["zh-Hant-HK"], "書本")
+
+        # Guarded localize: Windows 登錄檔, 來源檔案, and auto_localize=False api_call stay intact
+        loc_safe = localize_text(
+            "正在呼叫客服，編輯 Windows 登錄檔，讀取來源檔案。",
+            ["zh-Hans-CN", "zh-Hant-TW"],
+            "ui",
+            self.shards,
+        )
+        self.assertIn("正在呼叫客服", loc_safe["localizations"]["zh-Hans-CN"])
+        self.assertIn("Windows 登錄檔", loc_safe["localizations"]["zh-Hant-TW"])
+        self.assertIn("來源檔案", loc_safe["localizations"]["zh-Hant-TW"])
+
 
 if __name__ == "__main__":
     unittest.main()

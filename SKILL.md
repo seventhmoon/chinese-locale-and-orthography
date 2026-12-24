@@ -112,12 +112,16 @@ python3 {skill_dir}/scripts/zh_audit_cli.py romanize-audit \
 python3 {skill_dir}/scripts/zh_audit_cli.py romanize-audit \
   --system pinyin --text "Zhōngguó Xī'ān nü3'ér" --json
 
-# 6. Localize copy across regional profiles (--standard ui vs official/educational)
+# 6. Localize copy across regional profiles (--standard ui vs official/educational; optional --opencc-phrases)
 python3 {skill_dir}/scripts/zh_audit_cli.py localize \
   --text "请在默认设置中查看隐私政策并清理内存缓存" --standard ui \
   --to yue-Hant-HK,zh-Hant-HK,zh-Hant-TW,zh-Hans-CN,zh-Hans-SG,zh-Hans-MY --json
 
-# 7. Look up official statutory, org, toponym, and technical translations
+# 7. Detect mechanical S2T Traditional mirrors against a Simplified source document
+python3 {skill_dir}/scripts/zh_audit_cli.py s2t-check \
+  README_zh-CN.md README_zh-TW.md --threshold 0.50 --check --json
+
+# 8. Look up official statutory, org, toponym, and technical translations
 python3 {skill_dir}/scripts/zh_audit_cli.py translate-term \
   "Privacy Policy" "ASEAN" "Saudi Arabia" --json
 ```
@@ -200,8 +204,9 @@ findings against these seven invariants:
     `亂噏`, `噉樣`) without applying Mandarin `的`/`地`/`得` rules (see
     [Prose Proofing Guide][grammar-guide]).
 5.  **Unicode Normalization, `Hans → Hant` Mergers & Japanese Kanji Bleed**:
-    Normalize Kangxi radicals (`U+2E80`–`U+2FD5`) and CJK compatibility
-    ideographs (`U+F900`–`U+FAFF`, `U+2F800`–`U+2FA1F`) via `NFKC`; inspect
+    Normalize Kangxi radicals and CJK Radicals Supplement (`U+2E80`–`U+2FD5`)
+    and CJK compatibility ideographs (`U+F900`–`U+FAFF`, `U+2F800`–`U+2FA1F`) via
+    `NFKC` + UAX #44 `Equivalent_Unified_Ideograph`; inspect
     `Hant` copy for 1-to-many conversion splits (respecting cross-morpheme
     guards like `鏡頭發生`, `處理發票`, `電影後續`, `電視頻道`) and replace disunified
     Japanese *Shinjitai*, *Kokuji*, `々` (`U+3005`, preserving `代々木`/`佐々木`), and

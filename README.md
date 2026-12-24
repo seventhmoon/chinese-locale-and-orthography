@@ -67,7 +67,10 @@ zh-audit localize \
   --text "请在默认设置中查看隐私政策并清理内存缓存" --standard ui \
   --to yue-Hant-HK,zh-Hant-HK,zh-Hant-TW,zh-Hans-CN,zh-Hans-SG,zh-Hans-MY --json
 
-# 9. Look up statutory, organization, and toponym translations across jurisdictions
+# 9. Detect mechanical S2T Traditional mirrors against a Simplified source document
+zh-audit s2t-check README_zh-CN.md README_zh-TW.md --threshold 0.50 --check --json
+
+# 10. Look up statutory, organization, and toponym translations across jurisdictions
 zh-audit translate-term "Privacy Policy" "ASEAN" "Saudi Arabia" --json
 ```
 
@@ -89,7 +92,7 @@ zh-audit translate-term "Privacy Policy" "ASEAN" "Saudi Arabia" --json
 ```yaml
 repos:
   - repo: https://github.com/seventhmoon/chinese-locale-and-orthography
-    rev: v1.1.0
+    rev: v1.2.0
     hooks:
       - id: zh-text-audit
       - id: zh-code-audit
@@ -112,9 +115,9 @@ chinese-locale-and-orthography/
 │   ├── orthography_and_terminology_guide.md        # HK_EDB vs TW_MOE, mergers, Kanji & Cantonese guide
 │   ├── grammar_style_and_tone_guide.md             # Prose proofing checklist & --style-config overlays
 │   ├── profiles_and_code.json                      # BCP-47 profiles, aliases & code-audit regex shard
-│   ├── orthography_and_glyphs.json                 # Glyphs, verified 1:1 maps, 194 Shinjitai & typos
+│   ├── orthography_and_glyphs.json                 # Glyphs, verified 1:1 maps, 224 Shinjitai & typos
 │   ├── cantonese.json                              # Written Cantonese, SWC guards & Jyutping shard
-│   ├── regional_lexicon.json                       # 60+ software & everyday regional vocabulary entries
+│   ├── regional_lexicon.json                       # 70+ software & everyday regional vocabulary entries
 │   ├── official_translations.json                  # Statutory, Macau, CLDR exonym & carve-out shard
 │   └── sources.json                                # Public authority registry & style category map
 └── tests/
